@@ -1,11 +1,9 @@
-{{/* Overrides the theme's partial, which starts Google Analytics before the visitor answers the cookie banner. */}}
+{{/* Overrides the theme's partial to keep the outbound-link fields and SameSite cookie flags in assets/js/analytics.mjs. */}}
 {{ $ga := site.Params.hugoblox.analytics.google.measurement_id | default "" }}
 {{ if hugo.IsProduction | and $ga }}
 {{ $js := resources.Get "js/analytics.mjs" | minify | fingerprint }}
-{{ $consent := resources.Get "js/consent.mjs" | minify | fingerprint }}
 <script type="module">
   import { start } from "{{ $js.RelPermalink }}";
-  import { onConsent } from "{{ $consent.RelPermalink }}";
-  start(window, document, {{ $ga }}, onConsent);
+  start(window, document, {{ $ga }});
 </script>
 {{ end }}

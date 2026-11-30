@@ -1,7 +1,5 @@
 {{ $js := resources.Get "js/brevo.mjs" | minify | fingerprint }}
-{{ $consent := resources.Get "js/consent.mjs" | minify | fingerprint }}
 <script type="module">
   import { start } from "{{ $js.RelPermalink }}";
-  import { onConsent } from "{{ $consent.RelPermalink }}";
-  start(window, document, "8qgno1yq0r6jn2x1ycsnrar4", onConsent);
+  start(window, document, "8qgno1yq0r6jn2x1ycsnrar4");
 </script>
