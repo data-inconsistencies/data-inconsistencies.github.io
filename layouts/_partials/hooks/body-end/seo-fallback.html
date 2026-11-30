@@ -1,0 +1,16 @@
+{{/* Drops the hidden text copy (data-seo-fallback, from blox/preact-wrapper.html) once Preact has drawn the block,
+     so screen readers don't read it twice. Some blocks render next to the copy instead of replacing it. */}}
+<script>
+  (() => {
+    const drop = () => document.querySelectorAll("[data-seo-fallback]").forEach((f) => {
+      if (f.parentElement && f.parentElement.children.length > 1) f.remove();
+    });
+    const watch = () => {
+      drop();
+      if (!document.querySelector("[data-seo-fallback]")) return;
+      const mo = new MutationObserver(() => { drop(); if (!document.querySelector("[data-seo-fallback]")) mo.disconnect(); });
+      mo.observe(document.body, { childList: true, subtree: true });
+    };
+    document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", watch) : watch();
+  })();
+</script>

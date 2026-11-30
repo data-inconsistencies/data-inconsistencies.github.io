@@ -11,13 +11,18 @@ Hugo Blox (Tailwind v4, `github.com/HugoBlox/kit/modules/blox`) landing site, de
   (logo = `assets/media/logo.png`). `security.exec.allow` must keep `tailwindcss` (Hugo ≥0.165 dropped it).
   `layouts/_partials/functions/process_responsive_image.html` overrides a theme bug (images narrower than
   400px) — drop it once upstream fixes that.
+- SEO: `layouts/_partials/blox/preact-wrapper.html` overrides the theme's (blox v0.12.0) to print a hidden text copy of
+  each Preact block (hero H1 etc.) for crawlers; `hooks/body-end/seo-fallback.html` removes it after render. Re-copy
+  the theme file when bumping blox. Tag/category pages are `private` (noindex, out of sitemap) via the cascade in hugo.yaml.
 - Preview: `hugo server`
 
 ## ELO rankings
 - Data: `data/elo/matches.json` (one object per benchmark report; `ranking` is 1st → last, nested array = tie).
   Every match needs a unique `id`, ISO `date`, public `source` URL, and `workload`.
 - Engine: `assets/js/elo.mjs` — pure ES module shared by the page and the tests. Keep it dependency-free.
-- Page: `content/rankings/index.md` + `layouts/rankings/single.html` (ratings computed client-side).
+- Page: `content/rankings/index.md` + `layouts/rankings/single.html` (ratings computed client-side). For crawlers,
+  `npm run snapshot` (`scripts/lib/snapshot.mjs`) writes the default view to `data/elo/snapshot.json` (gitignored) and
+  Hugo prints it into the table and match log; publish.yaml and netlify.toml run it before `hugo`. Without it the table starts empty.
 - Spec / intent / plan: `docs/elo/`. Change the spec before changing the algorithm.
 - Discovery: `npm run find-matches` (dry run) / `-- --write` asks Claude to find new reports; needs
   `ANTHROPIC_API_KEY`. Helpers in `scripts/lib/candidates.mjs` stay pure (tests import them without

@@ -11,7 +11,7 @@ hugoblox:
     name: "Data inconsistencies"
     organization: "datainconsistencies"
     type: person # person | organization | local_business
-    description: 'Data inconsistencies, architecuture and real world stories'
+    description: 'ELO rankings of analytics and OLAP engines built from every public benchmark we can find, plus data architecture stories.'
     social:
       twitter: ''
 

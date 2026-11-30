@@ -129,7 +129,19 @@
     </p>
   </aside>
 
-  <div class="stats" id="elo-stats" aria-live="polite"></div>
+  {{/* Default view printed at build time (data/elo/snapshot.json, `npm run snapshot`) so crawlers and
+       no-JS readers see the standings; the script below redraws it. Empty when the snapshot is missing. */}}
+  {{ $snap := hugo.Data.elo.snapshot }}
+  {{ $cb := hugo.Data.elo.clickbench }}
+  <div class="stats" id="elo-stats" aria-live="polite">
+    {{- with $snap }}{{ with index .board 0 }}
+    <div class="stat"><b>{{ .engine }}</b><span>Top engine</span></div>
+    <div class="stat"><b>{{ .rating }}</b><span>Top rating</span></div>
+    {{- end }}
+    <div class="stat"><b>{{ len .board }}</b><span>Engines</span></div>
+    <div class="stat"><b>{{ .matches }}</b><span>Matches</span></div>
+    {{- end }}
+  </div>
 
   <div class="chips" role="group" aria-label="Playground" id="elo-playground"></div>
   <div class="chips" role="group" aria-label="Filter by workload" id="elo-filter"></div>
@@ -145,7 +157,32 @@
         <th class="num" title="Wins–losses–draws, counted against each other engine in a report. Finishing 2nd of 5 counts as 3 wins and 1 loss. A draw means the report shows a tie.">W–L–D</th>
         <th class="num" title="Number of matches the engine has played, for the benchmark and playground picked above. A match is one report's result on one benchmark, however many engines it compares.">Matches</th><th class="num">Last match</th>
       </tr></thead>
-      <tbody id="elo-board"></tbody>
+      <tbody id="elo-board">
+      {{- with $snap }}
+        {{- $lo := 0 }}{{ $hi := 0 }}
+        {{- with .board }}{{ $hi = (index . 0).rating }}{{ $lo = (index . (sub (len .) 1)).rating }}{{ end }}
+        {{- $span := cond (gt (sub $hi $lo) 0) (sub $hi $lo) 1 }}
+        {{- range $i, $r := .board }}
+        {{- $info := index hugo.Data.elo.engines $r.engine }}
+        <tr>
+          <td class="rank">{{ add $i 1 }}</td>
+          <td class="engine">{{ with $info.url }}<a class="engine-link" href="{{ . }}" target="_blank" rel="noopener" data-engine="{{ $r.engine }}" data-where="leaderboard">{{ $r.engine }}</a>{{ else }}{{ $r.engine }}{{ end }}</td>
+          <td class="about">{{ $info.description }}</td>
+          <td class="about">{{ $info.bestFor }}</td>
+          <td class="num">{{ $r.rating }}<span class="bar" style="width:{{ add 8 (div (mul 52 (sub $r.rating $lo)) $span) }}px"></span></td>
+          {{- with index $cb.engines $r.engine }}
+          <td class="num cb" title="Best ClickBench entry: {{ .system }} on {{ .machine }} ({{ .date }}), Combined ×{{ printf "%.2f" .score }}">#{{ .rank }} <small>×{{ printf "%.2f" .score }}</small></td>
+          {{- else }}
+          <td class="num cb flat" title="{{ or (index $cb.hidden $r.engine) "no ClickBench entry" }}">—</td>
+          {{- end }}
+          <td class="num">{{ if eq $r.lastDelta 0 }}<span class="flat">±0</span>{{ else if gt $r.lastDelta 0 }}<span class="up">+{{ $r.lastDelta }}</span>{{ else }}<span class="down">−{{ sub 0 $r.lastDelta }}</span>{{ end }}</td>
+          <td class="num">{{ $r.wins }}–{{ $r.losses }}–{{ $r.draws }}</td>
+          <td class="num">{{ $r.played }}</td>
+          <td class="num flat">{{ $r.lastDate }}</td>
+        </tr>
+        {{- end }}
+      {{- end }}
+      </tbody>
     </table>
   </div>
 
@@ -156,7 +193,27 @@
   </div>
 
   <h2>Matches</h2>
-  <div class="matches" id="elo-matches"></div>
+  <div class="matches" id="elo-matches">
+  {{- with $snap }}{{ range .log }}
+    <article class="match">
+      <header><span class="tag">{{ .label }}</span><span class="date">{{ .date }}</span>
+        <span class="date" title="Rating changes from this report are scaled by its weight, which halves every 2 years of age">weight ×{{ .weight }}</span>
+        <a href="{{ .source }}" rel="noopener" target="_blank">{{ .host }} ↗</a></header>
+      <ol>
+        {{- range $p := .placings }}
+        {{- $info := index hugo.Data.elo.engines $p.engine }}
+        <li>{{ $p.place }}. {{ with $info.url }}<a class="engine-link" href="{{ . }}" target="_blank" rel="noopener" data-engine="{{ $p.engine }}" data-where="match">{{ $p.engine }}</a>{{ else }}{{ .engine }}{{ end }}<small>{{ if eq .delta 0 }}<span class="flat">±0</span>{{ else if gt .delta 0 }}<span class="up">+{{ .delta }}</span>{{ else }}<span class="down">−{{ sub 0 .delta }}</span>{{ end }}</small></li>
+        {{- end }}
+      </ol>
+      {{- with .comment }}
+      <p class="comment">{{ . }}</p>
+      {{- end }}
+      {{- with .evidence }}
+      <details><summary>How we read this report</summary><p>{{ . }}</p></details>
+      {{- end }}
+    </article>
+  {{- end }}{{ end }}
+  </div>
 
   <h2 id="method">Method &amp; contributing</h2>
   <p class="note">

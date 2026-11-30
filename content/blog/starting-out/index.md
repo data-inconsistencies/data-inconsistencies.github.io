@@ -1,6 +1,7 @@
 ---
 title: Did you ever have a hard time choosing the right data architecture?
 date: 2024-10-10
+summary: 'Why choosing a data architecture is hard, and the open data landscape we are building to help you pick the right components.'
 
 # Featured image
 # Place an image named `featured.jpg/png` in this page's folder and customize its options here.
