@@ -58,7 +58,7 @@ hugoblox:
       container_id: ''  # needs a GTM-XXXX container ID; a GA4 ID here loaded a non-existent container
 
   verification:
-    google: ''
+    google: 'zsBTKFo304RPCJVY2SGsQkuX2YkMo3gD3Wo9ie14q3M'
     baidu: ''
 
   locale:
