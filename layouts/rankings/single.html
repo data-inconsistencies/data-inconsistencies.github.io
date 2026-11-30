@@ -193,7 +193,27 @@
   </div>
 
   <h2>Matches</h2>
-  <div class="matches" id="elo-matches"></div>
+  <div class="matches" id="elo-matches">
+  {{- with $snap }}{{ range .log }}
+    <article class="match">
+      <header><span class="tag">{{ .label }}</span><span class="date">{{ .date }}</span>
+        <span class="date" title="Rating changes from this report are scaled by its weight, which halves every 2 years of age">weight ×{{ .weight }}</span>
+        <a href="{{ .source }}" rel="noopener" target="_blank">{{ .host }} ↗</a></header>
+      <ol>
+        {{- range $p := .placings }}
+        {{- $info := index hugo.Data.elo.engines $p.engine }}
+        <li>{{ $p.place }}. {{ with $info.url }}<a class="engine-link" href="{{ . }}" target="_blank" rel="noopener" data-engine="{{ $p.engine }}" data-where="match">{{ $p.engine }}</a>{{ else }}{{ .engine }}{{ end }}<small>{{ if eq .delta 0 }}<span class="flat">±0</span>{{ else if gt .delta 0 }}<span class="up">+{{ .delta }}</span>{{ else }}<span class="down">−{{ sub 0 .delta }}</span>{{ end }}</small></li>
+        {{- end }}
+      </ol>
+      {{- with .comment }}
+      <p class="comment">{{ . }}</p>
+      {{- end }}
+      {{- with .evidence }}
+      <details><summary>How we read this report</summary><p>{{ . }}</p></details>
+      {{- end }}
+    </article>
+  {{- end }}{{ end }}
+  </div>
 
   <h2 id="method">Method &amp; contributing</h2>
   <p class="note">

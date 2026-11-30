@@ -22,7 +22,7 @@ Hugo Blox (Tailwind v4, `github.com/HugoBlox/kit/modules/blox`) landing site, de
 - Engine: `assets/js/elo.mjs` — pure ES module shared by the page and the tests. Keep it dependency-free.
 - Page: `content/rankings/index.md` + `layouts/rankings/single.html` (ratings computed client-side). For crawlers,
   `npm run snapshot` (`scripts/lib/snapshot.mjs`) writes the default view to `data/elo/snapshot.json` (gitignored) and
-  Hugo prints it into the table; publish.yaml and netlify.toml run it before `hugo`. Without it the table starts empty.
+  Hugo prints it into the table and match log; publish.yaml and netlify.toml run it before `hugo`. Without it the table starts empty.
 - Spec / intent / plan: `docs/elo/`. Change the spec before changing the algorithm.
 - Discovery: `npm run find-matches` (dry run) / `-- --write` asks Claude to find new reports; needs
   `ANTHROPIC_API_KEY`. Helpers in `scripts/lib/candidates.mjs` stay pure (tests import them without
