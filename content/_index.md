@@ -1,5 +1,6 @@
 ---
-title: 'Home'
+title: 'Battle of the Analytics Engines: ELO Leaderboard'
+summary: 'Which analytics engine is fastest? We turn public benchmarks (TPC-H, TPC-DS, SSB, ClickBench and more) into one ELO leaderboard of ClickHouse, DuckDB, Spark, Trino and other OLAP engines.'
 date: 2025-07-01
 type: landing
 

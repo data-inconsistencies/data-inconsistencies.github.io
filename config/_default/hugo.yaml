@@ -34,6 +34,11 @@ cascade:
       kind: section
     # Set the listing view
     view: date-title-summary
+  # Tag and category pages are thin copies of the blog list. The theme's `private` flag adds
+  # <meta name=robots content=noindex> and leaves them out of its sitemap.xml (which ignores sitemap.disable).
+  - target:
+      kind: '{taxonomy,term}'
+    private: true
 
 ############################
 ## LANGUAGE

@@ -11,7 +11,8 @@
   "scripts": {
     "test": "node --test 'tests/*.test.mjs'",
     "find-matches": "node scripts/find-matches.mjs",
-    "clickbench": "node scripts/clickbench.mjs"
+    "clickbench": "node scripts/clickbench.mjs",
+    "snapshot": "node scripts/snapshot.mjs"
   },
   "dependencies": {
     "@tailwindcss/cli": "^4.3.5",
