@@ -40,13 +40,11 @@ Hugo Blox (Tailwind v4, `github.com/HugoBlox/kit/modules/blox`) landing site, de
   Engine names on /rankings/ link there and send GA4 event `engine_click`
   (engine, link_url, link_location, workload_filter). GA is `G-GV8QDDVB6Q` in params.yaml and only
   loads in production builds, not `hugo server`.
-- Google Analytics loads only after consent (`assets/js/analytics.mjs`, tests in `tests/analytics.test.mjs`; the partial
-  `layouts/_partials/blox-analytics/services/google_analytics.html` overrides the theme's). `window.gtag` does not exist before
-  that, so check it before sending an event.
-- Brevo loads only after marketing consent (`assets/js/brevo.mjs`, tests in `tests/brevo.test.mjs`). A new third-party script
-  that sets cookies needs the same gate: `onConsent` in `assets/js/consent.mjs`.
-- Cookie consent: CookieHub (`layouts/_partials/hooks/head-end/cookiehub.html`). Its account has the old domain, so the hook sets
-  the cookie domain to the current host; the landscape does the same in its `analytics/analytics.mjs`.
+- Google Analytics starts on page load (`assets/js/analytics.mjs`, tests in `tests/analytics.test.mjs`; the partial
+  `layouts/_partials/blox-analytics/services/google_analytics.html` overrides the theme's). It only loads in production
+  builds, so `window.gtag` may not exist: check it before sending an event.
+- Brevo starts on page load (`assets/js/brevo.mjs`, tests in `tests/brevo.test.mjs`).
+- No cookie banner: CookieHub was removed (its account only allowed the old domain, so it never started here and GA never loaded).
 - WebMCP: `assets/js/webmcp.mjs` defines the agent tools on /rankings/ (tests in `tests/webmcp.test.mjs`, spec section
   in `docs/elo/spec.md`). Keep it import-free; bad input returns `{error}`, never throws; view changes go through
   `setView()` in `single.html`. Chrome origin-trial token: `webmcp.originTrialToken` in params.yaml (empty = flag only).
