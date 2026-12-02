@@ -1,33 +1,33 @@
 {
   "source": "https://benchmark.clickhouse.com/",
   "metric": "Combined, default view; lower is better, 1.00 = best",
-  "updated": "2026-11-28",
-  "systems": 126,
+  "updated": "2026-12-02",
+  "systems": 128,
   "engines": {
     "Amazon Aurora": {
-      "rank": 119,
-      "score": 663.94,
+      "rank": 121,
+      "score": 666.55,
       "system": "Aurora for PostgreSQL",
       "machine": "Aurora: 16acu",
       "date": "2022-07-01"
     },
     "Amazon Redshift": {
-      "rank": 52,
-      "score": 7.47,
+      "rank": 53,
+      "score": 7.5,
       "system": "Redshift",
       "machine": "serverless",
       "date": "2026-11-16"
     },
     "Apache Doris": {
-      "rank": 65,
-      "score": 11.95,
+      "rank": 67,
+      "score": 11.92,
       "system": "Doris (Iceberg)",
       "machine": "c8g.metal-48xl",
       "date": "2026-11-08"
     },
     "Apache Spark": {
-      "rank": 111,
-      "score": 105.31,
+      "rank": 113,
+      "score": 105.06,
       "system": "Spark (Iceberg)",
       "machine": "c6a.4xlarge",
       "date": "2026-11-08"
@@ -41,84 +41,84 @@
     },
     "ClickHouse": {
       "rank": 3,
-      "score": 2.05,
+      "score": 2.09,
       "system": "ClickHouse ☁️ (gcp)",
       "machine": "ClickHouse ☁️: 356GiB",
-      "date": "2026-11-27"
+      "date": "2026-12-02"
     },
     "Databricks": {
-      "rank": 76,
-      "score": 15.03,
+      "rank": 78,
+      "score": 15.09,
       "system": "Databricks",
       "machine": "XL",
       "date": "2025-11-13"
     },
     "DataFusion": {
-      "rank": 23,
-      "score": 4.45,
+      "rank": 24,
+      "score": 4.43,
       "system": "DataFusion (Vortex, partitioned)",
       "machine": "c8g.metal-48xl",
       "date": "2026-11-15"
     },
     "DuckDB": {
-      "rank": 27,
-      "score": 4.67,
+      "rank": 28,
+      "score": 4.65,
       "system": "DuckDB",
       "machine": "c8g.metal-48xl",
       "date": "2026-11-10"
     },
     "Exasol": {
-      "rank": 72,
-      "score": 13.47,
+      "rank": 74,
+      "score": 13.44,
       "system": "Exasol",
       "machine": "c8g.metal-48xl",
       "date": "2026-11-08"
     },
     "Google BigQuery": {
-      "rank": 85,
-      "score": 21,
+      "rank": 87,
+      "score": 21.08,
       "system": "Bigquery",
       "machine": "serverless",
       "date": "2025-10-28"
     },
     "LakeSail": {
       "rank": 43,
-      "score": 6.21,
+      "score": 6.19,
       "system": "Sail (Parquet)",
       "machine": "c8g.metal-48xl",
       "date": "2026-10-12"
     },
     "Polars": {
       "rank": 21,
-      "score": 4.38,
+      "score": 4.36,
       "system": "Polars (Parquet)",
       "machine": "c8g.metal-48xl",
       "date": "2026-11-11"
     },
     "PostgreSQL": {
-      "rank": 116,
-      "score": 292.77,
+      "rank": 118,
+      "score": 292.07,
       "system": "PostgreSQL",
       "machine": "c8g.metal-48xl",
       "date": "2026-09-19"
     },
     "Snowflake": {
-      "rank": 40,
-      "score": 6.1,
+      "rank": 42,
+      "score": 6.13,
       "system": "Snowflake (Interactive)",
       "machine": "2XL",
       "date": "2026-07-27"
     },
     "StarRocks": {
       "rank": 45,
-      "score": 6.38,
+      "score": 6.36,
       "system": "StarRocks",
       "machine": "c8g.metal-48xl",
       "date": "2026-09-07"
     },
     "Trino": {
-      "rank": 86,
-      "score": 22.06,
+      "rank": 88,
+      "score": 21.98,
       "system": "Trino (Parquet, partitioned)",
       "machine": "c8g.metal-48xl",
       "date": "2026-11-14"
