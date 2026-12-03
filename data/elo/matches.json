@@ -981,5 +981,67 @@
     ],
     "comment": "Run and published by ClickHouse. One flat table (web analytics hits), so no joins: it tests scans, filters and aggregation. Only entries on the c8g.metal-48xl machine, which leaves out cloud services.",
     "evidence": "ClickBench default view, Combined score (lower is better, ×1.00 = best of all entries), c8g.metal-48xl only, best entry per product: CedarDB: CedarDB ×1.92 (2026-11-10); ClickHouse: ClickHouse (web) ×2.11 (2026-11-27); Polars: Polars (Parquet) ×4.38 (2026-11-11); DataFusion: DataFusion (Vortex, partitioned) ×4.45 (2026-11-15); DuckDB: DuckDB ×4.67 (2026-11-10); LakeSail: Sail (Parquet) ×6.21 (2026-10-12); StarRocks: StarRocks ×6.38 (2026-09-07); Apache Doris: Doris (Iceberg) ×11.95 (2026-11-08); Exasol: Exasol ×13.47 (2026-11-08); Trino: Trino (Parquet, partitioned) ×22.06 (2026-11-14); Apache Spark: Spark ×117.74 (2026-05-11); PostgreSQL: PostgreSQL ×292.77 (2026-09-19). Dated to the newest of these results; written by npm run clickbench, which updates this match while that month is the newest and then keeps it as the month's snapshot. Restored from the 2026-11-27 refresh in git history."
+  },
+  {
+    "id": 86,
+    "date": "2026-12-03",
+    "source": "https://contrastdb.com/bench",
+    "workload": "TPC-H",
+    "scale": "SF 100",
+    "ranking": [
+      "Lakeserve",
+      "DuckDB",
+      "ClickHouse",
+      "Snowflake",
+      "Databricks"
+    ],
+    "comment": "Vendor-run by the Lakeserve team. One 64-vCPU machine per engine, Iceberg tables in S3; Snowflake Large and Databricks Medium sized to about 64 vCPU. Databricks timed from its query history.",
+    "evidence": "Single-node class, warm protocol (median of 3 passes, result caches off), \"Total time\" over the statements every engine answered (data.json from the page, raw CSVs at github.com/contrastdata/lakeserve-benchmarks): all 22 queries: Lakeserve 0.1.10 6.28 s, DuckDB 2.0.1 on Iceberg 8.91 s, ClickHouse 26.11 on Iceberg 24.80 s, Snowflake Large 26.62 s, Databricks SQL Serverless Medium 39.64 s. Cold pass gives Lakeserve, DuckDB, Snowflake, ClickHouse, Databricks (16.8 / 24.0 / 49.8 / 54.2 / 78.8 s)."
+  },
+  {
+    "id": 87,
+    "date": "2026-12-03",
+    "source": "https://contrastdb.com/bench",
+    "workload": "TPC-H",
+    "scale": "SF 1000",
+    "ranking": [
+      "Lakeserve",
+      "Snowflake",
+      "DuckDB",
+      "Databricks"
+    ],
+    "comment": "Vendor-run by the Lakeserve team. One 64-vCPU machine per engine, Iceberg tables in S3; Snowflake Large and Databricks Medium sized to about 64 vCPU. ClickHouse on Iceberg didn't finish and is left out. DuckDB answers to 2 queries differ from Lakeserve's; review pending.",
+    "evidence": "Single-node class, warm protocol (median of 3 passes, result caches off), \"Total time\" over the statements every engine answered (data.json from the page, raw CSVs at github.com/contrastdata/lakeserve-benchmarks): all 22 queries: Lakeserve 71.22 s, Snowflake 154.76 s, DuckDB 193.32 s, Databricks 199.43 s. ClickHouse on Iceberg shown as not finished."
+  },
+  {
+    "id": 88,
+    "date": "2026-12-03",
+    "source": "https://contrastdb.com/bench",
+    "workload": "TPC-DS",
+    "scale": "SF 100",
+    "ranking": [
+      "Lakeserve",
+      "DuckDB",
+      "Snowflake",
+      "Databricks",
+      "ClickHouse"
+    ],
+    "comment": "Vendor-run by the Lakeserve team. One 64-vCPU machine per engine, Iceberg tables in S3; Snowflake Large and Databricks Medium sized to about 64 vCPU. ClickHouse 26.11 rejects 9 of 103 statements, so totals cover the other 94. Queries derived from TPC-DS.",
+    "evidence": "Single-node class, warm protocol (median of 3 passes, result caches off), \"Total time\" over the statements every engine answered (data.json from the page, raw CSVs at github.com/contrastdata/lakeserve-benchmarks): 94 of 103 statements (ClickHouse rejects q14a, q33, q47, q56, q57, q58, q60, q71, q75): Lakeserve 26.81 s, DuckDB 27.74 s, Snowflake 114.48 s, Databricks 144.79 s, ClickHouse on Iceberg 190.42 s."
+  },
+  {
+    "id": 89,
+    "date": "2026-12-03",
+    "source": "https://contrastdb.com/bench",
+    "workload": "TPC-DS",
+    "scale": "SF 1000",
+    "ranking": [
+      "Lakeserve",
+      "DuckDB",
+      "Snowflake",
+      "Databricks"
+    ],
+    "comment": "Vendor-run by the Lakeserve team. One 64-vCPU machine per engine, Iceberg tables in S3; Snowflake Large and Databricks Medium sized to about 64 vCPU. ClickHouse on Iceberg didn't finish and is left out. Queries derived from TPC-DS.",
+    "evidence": "Single-node class, warm protocol (median of 3 passes, result caches off), \"Total time\" over the statements every engine answered (data.json from the page, raw CSVs at github.com/contrastdata/lakeserve-benchmarks): all 103 statements: Lakeserve 214.95 s, DuckDB 236.13 s, Snowflake 324.77 s, Databricks 503.79 s."
   }
 ]

@@ -226,5 +226,11 @@
     "description": "Data computing engine using its own SPL language instead of SQL.",
     "bestFor": "Complex multi-step computations that are awkward in SQL",
     "playground": "Engines"
+  },
+  "Lakeserve": {
+    "url": "https://contrastdb.com/lakeserve",
+    "description": "Open-source (Apache-2.0) query engine in Rust that serves Iceberg tables as a database; Spark Connect compatible.",
+    "bestFor": "Fast SQL over Iceberg tables in object storage",
+    "playground": "Engines"
   }
 }
