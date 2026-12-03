@@ -906,5 +906,34 @@
     ],
     "comment": "Run and published by ClickHouse. One flat table (web analytics hits), so no joins: it tests scans, filters and aggregation. Only entries on the c8g.metal-48xl machine, which leaves out cloud services.",
     "evidence": "ClickBench default view, Combined score (lower is better, ×1.00 = best of all entries), c8g.metal-48xl only, best entry per product: CedarDB: CedarDB ×1.92 (2026-11-10); ClickHouse: ClickHouse (web) ×2.11 (2026-11-27); Polars: Polars (Parquet) ×4.38 (2026-11-11); DataFusion: DataFusion (Vortex, partitioned) ×4.45 (2026-11-15); DuckDB: DuckDB ×4.67 (2026-11-10); LakeSail: Sail (Parquet) ×6.21 (2026-10-12); StarRocks: StarRocks ×6.38 (2026-09-07); Apache Doris: Doris (Iceberg) ×11.95 (2026-11-08); Exasol: Exasol ×13.47 (2026-11-08); Trino: Trino (Parquet, partitioned) ×22.06 (2026-11-14); Apache Spark: Spark ×117.74 (2026-05-11); PostgreSQL: PostgreSQL ×292.77 (2026-09-19). Dated to the newest of these results; written by npm run clickbench, which replaces this match on each refresh."
+  },
+  {
+    "id": 82,
+    "date": "2026-11-27",
+    "source": "https://dev.to/firfircelik/swapping-spark-for-duckdb-sail-or-comet-what-the-statistics-the-floating-point-math-and-the-344e",
+    "workload": "TPC-H",
+    "scale": "SF 30",
+    "ranking": [
+      "DuckDB",
+      "LakeSail",
+      "Polars",
+      "Apache DataFusion Comet",
+      "Apache Spark"
+    ],
+    "comment": "One 8-vCPU VM with a 9 GB memory cap, data in MinIO on the same host, two runs per query. Sail was OOM-killed on Q18 in some attempts and Spark had frozen or failed attempts that were rerun. Polars was added later by its creator.",
+    "evidence": "TPC-H SF30 (tpchgen-cli), MinIO loopback, sum of per-query median wall time: DuckDB 2.0.1 55.33 s, Sail 0.7.3 (reorder) 71.98 s, Polars 2.2.0 72.55 s (Polars update, 27 Nov 2026), Comet 1.2.0 281.60 s, Spark 4.2.0 440.09 s (section 8 table). On local files the order is the same (48.4 / 52.8 / 61.0 / 237.3 / 386.6 s). Loopback used as the article's main comparison; all 22 answers agreed across engines."
+  },
+  {
+    "id": 83,
+    "date": "2026-11-27",
+    "source": "https://dev.to/aiexplore369zoho/duckdb-vs-spark-sql-in-2026-one-laptop-ran-tpc-h-17x-faster-than-spark-and-the-three-places-spark-1dip",
+    "workload": "TPC-H",
+    "scale": "SF 10",
+    "ranking": [
+      "DuckDB",
+      "Apache Spark"
+    ],
+    "comment": "One Apple M4 Max laptop (16 cores, 64 GB), Parquet files, Spark in local mode. No raw data published.",
+    "evidence": "Table \"TPC-H SF10, Parquet\", all 22 queries, sum of medians of 3 runs: DuckDB 2.0.1 2.440 s, Spark 4.3.0 42.076 s (17.2x); all 22 answers matched. SF1 gives the same order (0.394 s vs 5.734 s) and is left out as the smaller run."
   }
 ]
