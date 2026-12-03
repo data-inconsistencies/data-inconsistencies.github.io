@@ -14,6 +14,10 @@ hugoblox:
     description: 'ELO rankings of analytics and OLAP engines built from every public benchmark we can find, plus data architecture stories.'
     social:
       twitter: ''
+      # Icons in the footer (components/footers/minimal.html).
+      links:
+        - icon: brands/linkedin
+          url: https://www.linkedin.com/company/data-inconsistencies/
 
   # Colors. Logo is auto-detected from `assets/media/logo.{svg,png}`.
   theme:
