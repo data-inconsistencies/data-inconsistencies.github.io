@@ -137,23 +137,29 @@ export function clickbenchMatch(scored, mapping, id, machine) {
     evidence: `ClickBench default view, Combined score (lower is better, ×1.00 = best of all entries), `
       + `${machine} only, best entry per product: `
       + best.map((b) => `${b.engine}: ${b.system} ×${b.rounded} (${b.date})`).join('; ')
-      + `. Dated to the newest of these results; written by npm run clickbench, which replaces this match on each refresh.`,
+      + `. Dated to the newest of these results; written by npm run clickbench, which updates this match while`
+      + ` that month is the newest and then keeps it as the month's snapshot.`,
   };
 }
 
 const isClickbench = (m) => m.workload === 'ClickBench' && m.source === CLICKBENCH_SOURCE;
+const monthOf = (m) => String(m.date ?? '').slice(0, 7);
 
-// For each machine, put the match built by build(id, machine) where that machine's old one was
-// (keeping its id), or append it with the next free id; build returning null removes it.
+// One ClickBench match per machine per month (docs/elo/spec.md, "ClickBench matches"). For each machine,
+// build(id, machine) gives the current snapshot. Same month as the machine's newest match: replace it in
+// place, keeping its id. Later month: append it with the next free id, keeping earlier months. Earlier
+// month, or null (fewer than two engines): leave the machine's matches as they are.
 // ClickBench matches for machines not in the list are removed.
 export function upsertClickbenchMatches(matches, machines, build) {
   let out = matches.filter((m) => !isClickbench(m) || machines.includes(m.scale));
   for (const machine of machines) {
-    const i = out.findIndex((m) => isClickbench(m) && m.scale === machine);
-    const id = i >= 0 ? out[i].id : Math.max(0, ...out.map((m) => m.id)) + 1;
-    const match = build(id, machine);
-    out = out.filter((_, k) => k !== i);
-    if (match) out.splice(i >= 0 ? i : out.length, 0, match);
+    let i = -1;
+    out.forEach((m, k) => { if (isClickbench(m) && m.scale === machine && (i < 0 || m.date > out[i].date)) i = k; });
+    const nextId = Math.max(0, ...out.map((m) => m.id)) + 1;
+    const draft = build(nextId, machine);
+    if (!draft) continue;
+    if (i < 0 || monthOf(draft) > monthOf(out[i])) { out.push(draft); continue; }
+    if (monthOf(draft) === monthOf(out[i])) out[i] = { ...draft, id: out[i].id };
   }
   return out;
 }
