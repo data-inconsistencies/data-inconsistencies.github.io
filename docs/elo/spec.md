@@ -135,23 +135,31 @@ ClickHouse, so a useful contrast to the join-heavy TPC suites behind the ELO.
   e.g. `#14 of 120`. Engines with no entry in the default view show "—".
 
 ## ClickBench matches
-ClickBench also counts as matches (workload `ClickBench`), one per reference machine: **c6a.4xlarge**
-(16 vCPU, ClickBench's long-standing reference) and **c8g.metal-48xl** (192-core Graviton). Both are
+ClickBench also counts as matches (workload `ClickBench`), one per reference machine per month:
+**c6a.4xlarge** (16 vCPU, ClickBench's long-standing reference) and **c8g.metal-48xl** (192-core
+Graviton). Each month's match is a snapshot of the leaderboard at that point, so the match log shows
+how products' ClickBench order moves over time. Both are
 written by the same `npm run clickbench` into `data/elo/matches.json`, so the column and the matches
 always come from one download. The two machines reward different things (DuckDB does relatively better
-on the small one, Polars and DataFusion on the big one), so both count; this does mean ClickBench moves
-the engines in both about twice as much as a single report.
+on the small one, Polars and DataFusion on the big one), so both count; this does mean each month's
+ClickBench snapshot moves the engines in both about twice as much as a single report.
 
 - **Like with like:** each match uses only entries on its machine, from the scored default view above.
   Each ELO engine gets its best entry there (same mapping as the column); engines with no entry on that
   machine (cloud services, serverless) are not in the match. The order is by Combined score, best
   first; engines whose scores round to the same two decimals tie. The machine is the match's `scale`,
   shown next to the workload in the match log.
-- **Counted once per machine:** ClickBench is a live leaderboard, not a dated report, so there is
-  exactly one ClickBench match per machine. Each refresh replaces it in place and keeps its `id` (a new
-  one gets the next free id); a ClickBench match for a machine no longer in the list is removed. Its
-  `date` is the newest result date among the entries in it, so a refresh that changes no result changes
-  nothing, and decay ages it like any report.
+- **One match per machine per month:** ClickBench is a live leaderboard, so its history is kept as one
+  match per machine per calendar month. A match's `date` is the newest result date among the entries in
+  it, and its month is the month of that date. A refresh whose month matches the machine's newest
+  ClickBench match replaces that match in place and keeps its `id`, so a refresh that changes no result
+  changes nothing. A refresh whose month is later appends a new match with the next free `id`; the
+  earlier months stay as they were, and decay ages them like any report. A month with no new result
+  adds no match, since its order would be the previous month's. Runs that stay on the leaderboard count
+  again in each month that has a newer result. A refresh dated before the machine's newest match (a
+  newer result was withdrawn) and one that finds fewer than two engines leave the machine's matches as
+  they are, so history is never rewritten. A machine dropped from the list loses all its ClickBench
+  matches.
 - `source` is `https://benchmark.clickhouse.com/`; `comment` says ClickHouse runs the benchmark, it is
   one flat table, and which machine; `evidence` lists each engine's system, score and result date.
 - `find-matches` already skips the page, since its URL is in the data.

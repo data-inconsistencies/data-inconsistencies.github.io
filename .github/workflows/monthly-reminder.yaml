@@ -1,7 +1,7 @@
 name: Monthly ELO reminder
 
 # On the 1st of each month:
-# 1. Refresh the ClickBench comparison and match (no API key needed) and open a PR if they changed.
+# 1. Refresh the ClickBench comparison and this month's snapshot matches (no API key needed) and open a PR if they changed.
 # 2. Open a reminder issue assigned to the committers, so GitHub emails them to run the
 #    match search by hand (docs/elo/finding-matches.md). Last month's reminder is closed.
 # Setup: Settings > Actions > General > "Allow GitHub Actions to create and approve pull requests".
@@ -55,7 +55,7 @@ jobs:
           if ! gh pr view "$BRANCH" --json state --jq .state 2>/dev/null | grep -q OPEN; then
             gh pr create --base main --head "$BRANCH" \
               --title "Refresh ClickBench comparison ($(date -u +%Y-%m-%d))" \
-              --body "Monthly refresh of \`data/elo/clickbench.json\` and the ClickBench match in \`data/elo/matches.json\` from ClickBench's published results (\`npm run clickbench\`). Check the leaderboard's ClickBench column and the ClickBench match in the Netlify preview before merging."
+              --body "Monthly refresh of \`data/elo/clickbench.json\` and this month's ClickBench snapshot matches in \`data/elo/matches.json\` (earlier months are kept) from ClickBench's published results (\`npm run clickbench\`). Check the leaderboard's ClickBench column and the newest ClickBench matches in the Netlify preview before merging."
           fi
           git switch -q -
 

@@ -71,7 +71,7 @@ async function main() {
   const updated = upsertClickbenchMatches(matches, REFERENCE_MACHINES, (id, machine) => clickbenchMatch(scored, mapping, id, machine));
   writeFileSync(MATCHES, `${JSON.stringify(updated, null, 2)}\n`);
   for (const machine of REFERENCE_MACHINES) {
-    const m = updated.find((x) => x.workload === 'ClickBench' && x.scale === machine);
+    const m = updated.filter((x) => x.workload === 'ClickBench' && x.scale === machine).sort((a, b) => a.date.localeCompare(b.date)).at(-1);
     console.log(m ? `ClickBench match #${m.id} (${m.date}, ${machine}): ${m.ranking.map((r) => [r].flat().join(' = ')).join(' > ')}`
       : `No ClickBench match on ${machine}: fewer than two engines there.`);
   }

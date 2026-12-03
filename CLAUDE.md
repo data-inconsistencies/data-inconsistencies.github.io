@@ -34,7 +34,9 @@ Hugo Blox (Tailwind v4, `github.com/HugoBlox/kit/modules/blox`) landing site, de
   benchmark.clickhouse.com if their index.html scoring changes. Product → ClickBench systems mapping:
   `data/elo/clickbench-map.json` (add an entry when a new ELO engine appears).
   It also keeps one `ClickBench` match per machine in `REFERENCE_MACHINES` (c6a.4xlarge, c8g.metal-48xl; `scale` = machine)
-  in `matches.json`, replaced in place on each refresh with the same id; don't add ClickBench matches by hand.
+  per month (month of its newest result date) in `matches.json`, as a snapshot history: a refresh replaces the current
+  month's match in place with the same id, and a new month appends one; earlier months are never rewritten.
+  Don't add ClickBench matches by hand.
 - Benchmark descriptions under the workload buttons: `data/elo/workloads.json` (a test fails if a workload has none).
 - Product links: `data/elo/engines.json` (url, one-line `description`, `bestFor` use case and `playground` per engine; a test fails if an ELO engine or field is missing). `playground` (`Engines` | `Table formats`, list in `PLAYGROUNDS` in `elo.mjs`) puts the engine in a separate league; set it when adding an engine. Shown as the "What it is" / "Best for" leaderboard columns.
   Engine names on /rankings/ link there and send GA4 event `engine_click`

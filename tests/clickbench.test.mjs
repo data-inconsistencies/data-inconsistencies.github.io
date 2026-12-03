@@ -91,22 +91,39 @@ test('clickbenchMatch returns null with fewer than two engines', () => {
   assert.equal(clickbenchMatch([{ system: 'A', machine: 'c6a.4xlarge', date: '2026-01-01', score: 1 }], { A: ['A'] }, 1, 'c6a.4xlarge'), null);
 });
 
-test('upsertClickbenchMatches keeps one match per machine, in place, with its id', () => {
+test('upsertClickbenchMatches replaces the same month in place, with its id', () => {
   const others = [{ id: 1, workload: 'TPC-H' }, { id: 5, workload: 'SSB' }];
-  const build = (id, machine, ranking = ['X', 'Y']) => ({ id, workload: 'ClickBench', source: CLICKBENCH_SOURCE, scale: machine, ranking });
-  const first = upsertClickbenchMatches(others, ['m1', 'm2'], build);
+  const build = (date, ranking = ['X', 'Y']) => (id, machine) => ({ id, date, workload: 'ClickBench', source: CLICKBENCH_SOURCE, scale: machine, ranking });
+  const first = upsertClickbenchMatches(others, ['m1', 'm2'], build('2026-11-10'));
   assert.deepEqual(first.map((m) => [m.id, m.scale]), [[1, undefined], [5, undefined], [6, 'm1'], [7, 'm2']], 'new ones get the next free ids');
   const reordered = [first[3], first[0], first[2], first[1]];
-  const second = upsertClickbenchMatches(reordered, ['m1', 'm2'], (id, machine) => build(id, machine, ['Y', 'X']));
-  assert.deepEqual(second.map((m) => m.id), [7, 1, 6, 5], 'each replaced where it was');
-  assert.ok(second.filter((m) => m.scale).every((m) => m.ranking[0] === 'Y'));
-  assert.deepEqual(upsertClickbenchMatches(first, ['m2'], build).map((m) => m.id), [1, 5, 7], 'a machine dropped from the list loses its match');
-  assert.deepEqual(upsertClickbenchMatches(first, ['m1', 'm2'], () => null), others, 'no engines → removed');
+  const second = upsertClickbenchMatches(reordered, ['m1', 'm2'], build('2026-11-27', ['Y', 'X']));
+  assert.deepEqual(second.map((m) => m.id), [7, 1, 6, 5], 'same month: each replaced where it was');
+  assert.ok(second.filter((m) => m.scale).every((m) => m.ranking[0] === 'Y' && m.date === '2026-11-27'));
 });
 
-test('matches.json holds exactly one ClickBench match per reference machine', () => {
+test('upsertClickbenchMatches keeps earlier months and appends a new month', () => {
+  const build = (date, ranking = ['X', 'Y']) => (id, machine) => ({ id, date, workload: 'ClickBench', source: CLICKBENCH_SOURCE, scale: machine, ranking });
+  const nov = upsertClickbenchMatches([{ id: 1, workload: 'TPC-H' }], ['m1', 'm2'], build('2026-11-27'));
+  const dec = upsertClickbenchMatches(nov, ['m1', 'm2'], build('2026-12-03', ['Y', 'X']));
+  assert.deepEqual(dec.map((m) => [m.id, m.scale, m.date]), [
+    [1, undefined, undefined], [2, 'm1', '2026-11-27'], [3, 'm2', '2026-11-27'], [4, 'm1', '2026-12-03'], [5, 'm2', '2026-12-03'],
+  ], 'November kept as it was, December appended');
+  assert.deepEqual(dec.slice(1, 3).map((m) => m.ranking), [['X', 'Y'], ['X', 'Y']], 'earlier month unchanged');
+  const decAgain = upsertClickbenchMatches(dec, ['m1', 'm2'], build('2026-12-20'));
+  assert.deepEqual(decAgain.map((m) => [m.id, m.date]), [[1, undefined], [2, '2026-11-27'], [3, '2026-11-27'], [4, '2026-12-20'], [5, '2026-12-20']],
+    'a later refresh in the same month replaces only that month');
+  const withdrawn = upsertClickbenchMatches(dec, ['m1'], build('2026-11-30'));
+  assert.deepEqual(withdrawn.map((m) => [m.id, m.date]), [[1, undefined], [2, '2026-11-27'], [4, '2026-12-03']],
+    'a month before the newest changes nothing (a newer result was withdrawn); a dropped machine loses all its matches');
+  assert.deepEqual(upsertClickbenchMatches(dec, ['m1', 'm2'], () => null), dec, 'fewer than two engines → matches left as they are');
+});
+
+test('matches.json holds at most one ClickBench match per reference machine and month', () => {
   const matches = JSON.parse(readFileSync(new URL('../data/elo/matches.json', import.meta.url)));
   const cb = matches.filter((m) => m.workload === 'ClickBench');
-  assert.deepEqual(cb.map((m) => m.scale).sort(), [...REFERENCE_MACHINES].sort());
+  assert.deepEqual([...new Set(cb.map((m) => m.scale))].sort(), [...REFERENCE_MACHINES].sort());
+  const keys = cb.map((m) => `${m.scale} ${m.date.slice(0, 7)}`);
+  assert.equal(new Set(keys).size, keys.length, 'one per machine and month');
   for (const m of cb) assert.equal(m.source, CLICKBENCH_SOURCE);
 });
