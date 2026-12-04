@@ -255,6 +255,8 @@ export function createTools({ matches, engines, workloadInfo, clickbench, aliase
           scale: m.scale ?? null,
           source: m.source,
           weight: round(m.weight, 2),
+          sourceWeight: m.sourceWeight ?? 1,
+          vendor: m.vendor ?? null,
           results: m.placings.map((p) => ({ place: p.place, engine: p.engine, ratingChange: round(m.deltas[p.engine]) })),
           comment: m.comment ?? null,
           evidence: m.evidence ?? null,

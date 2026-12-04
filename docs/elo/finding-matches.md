@@ -31,6 +31,9 @@ What it should do, and what to check it did:
    benchmark.clickhouse.com itself: `npm run clickbench` keeps its monthly snapshot matches.
 2. Read each report (not search snippets). Record `date`, `source`, `workload`, `ranking` (fastest
    first; nested array = tie) and one sentence of `evidence` naming the table or figure used.
+   Set `vendor` to the ranked engine whose maker ran, published or paid for the report (its own blog or
+   docs, a sponsored study, a consultancy that sells it); leave it out for independent reports. It makes
+   the match count 3/5 (spec, "Source weight").
    Add a `comment` (at most 280 characters, shown to visitors) when a reader should know something:
    vendor-run, engines or queries left out, different hardware, known defects.
    - CH-benCHmark mixes transactions and analytics. Rank on the report's own headline measure; when

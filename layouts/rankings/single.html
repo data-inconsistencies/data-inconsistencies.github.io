@@ -117,7 +117,8 @@
       every benchmark an engine has appeared in, not just the latest one. Products of different kinds
       play in separate leagues ("playgrounds"): query engines are rated only against engines, and lakehouse
       table formats only against table formats. A report that compares both counts once in each league. Engines get faster, so older
-      reports count for less: a report's weight halves for every two years it predates the newest one.
+      reports count for less: a report's weight halves for every two years it predates the newest one. A vendor's
+      benchmark that includes its own product counts 3/5 as much as an independent one, and ClickBench 4/5.
       Use the workload buttons to see ratings from one benchmark type only.
     </p>
     <p class="note">
@@ -197,7 +198,8 @@
   {{- with $snap }}{{ range .log }}
     <article class="match">
       <header><span class="tag">{{ .label }}</span><span class="date">{{ .date }}</span>
-        <span class="date" title="Rating changes from this report are scaled by its weight, which halves every 2 years of age">weight ×{{ .weight }}</span>
+        <span class="date" title="Rating changes from this report are scaled by its weight: it halves every 2 years of age, and a vendor's own report counts 3/5, ClickBench 4/5">weight ×{{ .weight }}</span>{{ with .sourceNote }}
+        <span class="date">{{ . }}</span>{{ end }}
         <a href="{{ .source }}" rel="noopener" target="_blank">{{ .host }} ↗</a></header>
       <ol>
         {{- range $p := .placings }}
@@ -221,7 +223,8 @@
     <code>1 / (1 + 10<sup>(R<sub>b</sub>−R<sub>a</sub>)/400</sup>)</code>; a win scores 1, a tie 0.5.
     An engine's change is <code>w × K / (N−1) × Σ(actual − expected)</code> with K = 32, so ratings stay zero-sum.
     The match weight <code>w = 0.5<sup>age / 2 years</sup></code>, where age is measured back from the newest report
-    in the data, so a report two years older than the newest counts half as much (shown as “weight” in the match log).
+    in the data, so a report two years older than the newest counts half as much, times a source factor: 3/5 when the
+    report's publisher makes one of the ranked engines, 4/5 for ClickBench, 1 otherwise (shown as “weight” in the match log).
     The full spec is in <a href="{{ $repo }}/blob/main/docs/elo/spec.md">docs/elo/spec.md</a>.
     <br><br>
     The <b>ClickBench</b> column is for contrast: <a href="https://benchmark.clickhouse.com/">ClickBench</a> is a
@@ -255,7 +258,7 @@
 <script type="application/json" id="engines-data">{{ hugo.Data.elo.engines | jsonify | safeJS }}</script>
 <script type="application/json" id="aliases-data">{{ hugo.Data.elo.aliases | jsonify | safeJS }}</script>
 <script type="module">
-  import { computeRatings, leaderboard, workloads, expected, PLAYGROUNDS } from "{{ $elo.RelPermalink }}";
+  import { computeRatings, leaderboard, workloads, expected, sourceNote, PLAYGROUNDS } from "{{ $elo.RelPermalink }}";
   const data = JSON.parse(document.getElementById("elo-data").textContent);
   const workloadInfo = JSON.parse(document.getElementById("workloads-data").textContent);
   const engineInfo = JSON.parse(document.getElementById("engines-data").textContent);
@@ -391,7 +394,8 @@
 
     $("elo-matches").innerHTML = matches.slice().reverse().map((m) => `<article class="match">
       <header><span class="tag">${esc(m.scale ? `${m.workload} ${m.scale}` : m.workload)}</span><span class="date">${m.date}</span>
-        <span class="date" title="Rating changes from this report are scaled by its weight, which halves every 2 years of age">weight ×${m.weight.toFixed(2)}</span>
+        <span class="date" title="Rating changes from this report are scaled by its weight: it halves every 2 years of age, and a vendor's own report counts 3/5, ClickBench 4/5">weight ×${m.weight.toFixed(2)}</span>${sourceNote(m) ? `
+        <span class="date">${esc(sourceNote(m))}</span>` : ""}
         <a href="${esc(m.source)}" rel="noopener" target="_blank">${esc(new URL(m.source).hostname.replace(/^www\./, ""))} ↗</a></header>
       <ol>${m.placings.map((p) => `<li>${p.place}. ${engineLink(p.engine, "match")}<small>${fmtD(m.deltas[p.engine])}</small></li>`).join("")}</ol>
       ${m.comment ? `<p class="comment">${esc(m.comment)}</p>` : ""}

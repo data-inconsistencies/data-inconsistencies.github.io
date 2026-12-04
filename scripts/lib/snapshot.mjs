@@ -1,6 +1,6 @@
 // Default leaderboard view (first playground, all workloads), for Hugo to print into /rankings/
 // so crawlers and no-JS readers see the standings and match log. The page's script redraws both on load.
-import { computeRatings, leaderboard, PLAYGROUNDS } from '../../assets/js/elo.mjs';
+import { computeRatings, leaderboard, sourceNote, PLAYGROUNDS } from '../../assets/js/elo.mjs';
 
 // Same rounding as the page's fmtD (Math.abs(d).toFixed(0)), so printed and redrawn numbers agree.
 const roundDelta = (d) => (Math.abs(d) < 0.5 ? 0 : Math.sign(d) * Number(Math.abs(d).toFixed(0)));
@@ -23,6 +23,7 @@ export function buildSnapshot(matches, engines) {
     label: m.scale ? `${m.workload} ${m.scale}` : m.workload,
     date: m.date,
     weight: m.weight.toFixed(2),
+    ...(sourceNote(m) ? { sourceNote: sourceNote(m) } : {}),
     source: m.source,
     host: new URL(m.source).hostname.replace(/^www\./, ''),
     placings: m.placings.map((p) => ({ place: p.place, engine: p.engine, delta: roundDelta(m.deltas[p.engine]) })),

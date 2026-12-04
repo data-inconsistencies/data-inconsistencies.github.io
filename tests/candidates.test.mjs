@@ -183,3 +183,18 @@ test('BenchBox matches: one per benchmark, scale and run date', () => {
     assert.equal(Number(new URL(m.source).searchParams.get('sf')), Number(m.scale.slice(3)), `match ${m.id}: source and scale disagree`);
   }
 });
+
+test('mergeCandidates keeps a vendor that is in the ranking, canonicalized, and drops any other', () => {
+  const { added } = mergeCandidates(existing, [
+    cand({ source: 'https://v.test/1', vendor: 'duckdb' }),
+    cand({ source: 'https://v.test/2', vendor: 'Snowflake' }),
+    cand({ source: 'https://v.test/3', vendor: '' }),
+  ], { aliases, today: '2026-01-01' });
+  assert.deepEqual(added.map((m) => m.vendor), ['DuckDB', undefined, undefined]);
+  assert.deepEqual(Object.keys(added[0]).slice(0, 7), ['id', 'date', 'source', 'workload', 'ranking', 'vendor', 'evidence']);
+});
+
+test('the search is asked for the vendor', () => {
+  assert.match(buildPrompt(existing), /vendor = /);
+  assert.ok(OUTPUT_SCHEMA.properties.matches.items.required.includes('vendor'));
+});

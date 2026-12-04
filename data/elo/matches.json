@@ -24,6 +24,7 @@
       "SingleStore",
       "ClickHouse"
     ],
+    "vendor": "SingleStore",
     "comment": "Run by Data-Sleek, a SingleStore consultancy, on 11 of the 22 queries. Four queries needed extra memory on ClickHouse, which could not complete Q11. ClickHouse loaded the largest tables about twice as fast.",
     "evidence": "Re-read November 2026. Text table \"SingleStore vs. ClickHouse Queries\", Q1-Q11, one 64 GB / 8 CPU machine, scale factor not stated. SingleStore is faster on 9 of 11 (ClickHouse leads on Q1, 0 vs 20 ms, and Q7, 16.4 vs 18.1 s). Q8-Q11 failed on ClickHouse until memory was raised."
   },
@@ -37,6 +38,7 @@
       "Apache Druid",
       "ClickHouse"
     ],
+    "vendor": "Rockset",
     "comment": "Published by Rockset about its own product, and now offline. Its ClickHouse total (1,112 ms) matches one Altinity published in 2021 on different hardware, so this may not be a like-for-like run.",
     "evidence": "The source URL redirects to OpenAI's announcement that it acquired Rockset, so the post itself could not be re-read. Search excerpts of it (November 2026) give Rockset 664 ms, Druid 747 ms and ClickHouse 1,112 ms over 13 queries. Altinity's March 2021 post reports ClickHouse at 1.112 s on one m5.8xlarge."
   },
@@ -51,6 +53,7 @@
         "Delta Lake"
       ]
     ],
+    "vendor": "Apache Hudi",
     "comment": "Published by Onehouse, which sells Hudi-based products. Corrected November 2026 to a tie: the post calls the released versions (Hudi 0.11.1, Delta Lake 1.2.0) practically equal. Only Hudi's unreleased code was about 5% faster.",
     "evidence": "Re-read November 2026. Text only; both charts are images. Queries: no practical difference between Hudi 0.11.1 and Delta 1.2.0, Hudi master about 5% faster. Loading within 5-6% of each other. AWS EMR 6.6.0, Spark 3.2.0; cluster size and scale factor not stated. Hudi was run with bulk_insert and its metadata table and meta-fields disabled. Recorded as a Hudi win until November 2026; the tie compares released versions."
   },
@@ -63,6 +66,7 @@
       "Kinetica",
       "ClickHouse"
     ],
+    "vendor": "Kinetica",
     "comment": "The source page is gone. A Kinetica-sponsored study from the same day could compare only 8 TPC-DS queries, the ones it got running on ClickHouse.",
     "evidence": "The source URL returns 404 (November 2026). Radiant Advisors' study, sponsored by Kinetica and published 2022-09-02, is probably what it reported: SF200 on four Azure E48s v4 VMs, Kinetica completed 98 of 99 queries, ClickHouse (from Altinity's repository) ran 8, and Kinetica was faster on all 8."
   },
@@ -75,6 +79,7 @@
       "esProc",
       "ClickHouse"
     ],
+    "vendor": "esProc",
     "comment": "Published by SCUDATA, which makes esProc. We could not reopen the page. A related esProc page lists ClickHouse not finishing 9 of the 22 queries.",
     "evidence": "The source's security certificate has expired, so it could not be re-read (November 2026). Related: the esProc wiki page \"Which Scenarios Does ClickHouse Applies to?\" (TPC-H 100 GB) has esProc faster on all 13 queries ClickHouse completed; ClickHouse ran out of memory on 7, exceeded 600 s on Q19 and hit a syntax error on Q21."
   },
@@ -87,6 +92,7 @@
       "StarRocks",
       "Trino"
     ],
+    "vendor": "StarRocks",
     "comment": "Published by StarRocks about its own product. Corrected November 2026: this was recorded against ClickHouse, but every version of the page we checked compares StarRocks with Trino.",
     "evidence": "Re-read November 2026. StarRocks docs, TPC-H 100 GB. The version in place at this date (2.5 docs): StarRocks 2.1 native 21 s, StarRocks on Hive tables 92 s, Trino 357 on the same Hive data 307 s; from 3.0 on, StarRocks native 16.6 s, on Hive 91.8 s, Trino 419 187.3 s. The current page, the 2.2-3.1 docs branches and the file's GitHub history contain no ClickHouse result."
   },
@@ -140,6 +146,7 @@
       "StarRocks",
       "ClickHouse"
     ],
+    "vendor": "esProc",
     "comment": "Published by SCUDATA, which makes esProc. We could not reopen the page (its security certificate has expired), so this order is unchecked.",
     "evidence": "Source not readable in November 2026 (expired certificate), and no other copy with the Snowflake, StarRocks and ClickHouse figures was found."
   },
@@ -165,6 +172,7 @@
       "ClickHouse",
       "Apache Druid"
     ],
+    "vendor": "StarRocks",
     "comment": "Published by StarRocks about its own product, using one flattened table, which avoids joins. The figures come from StarRocks' docs history on GitHub, not the archived page.",
     "evidence": "SSB-Flat, 13 queries, sum in ms, StarRocks docs branches 2.5-3.1 on GitHub: StarRocks 3.0 1236, ClickHouse 23.3 2645, Druid 25.0.0 10750, same host configuration. The archived source page could not be opened from here (November 2026)."
   },
@@ -177,6 +185,7 @@
       "StarRocks",
       "Trino"
     ],
+    "vendor": "StarRocks",
     "comment": "Published by StarRocks about its own product. The page now shows newer results (StarRocks 3.5 against Trino 475) with the same order.",
     "evidence": "StarRocks docs branches 3.0-3.1 on GitHub, 99-query sum: StarRocks native 174.2 s, StarRocks on Hive 238.6 s, Trino 419 on the same Hive data 891.9 s. Current page (November 2026), 1 TB: StarRocks on Iceberg 368.4 s, Trino on the same Iceberg catalog 2552.1 s."
   },
@@ -231,6 +240,7 @@
       "Pandas",
       "Modin"
     ],
+    "vendor": "Polars",
     "comment": "Published by Polars about its own library. We could not open the archived April 2024 page, so these figures are unchecked. A newer version of the page is listed separately (2025-06-01).",
     "evidence": "The archived source page could not be opened from here (November 2026)."
   },
@@ -271,6 +281,7 @@
       "Databricks",
       "Amazon Redshift"
     ],
+    "vendor": "ClickHouse",
     "evidence": "SF100 raw hot runtime, hardware-matched sizes named in the post: Snowflake Large Gen2 15.9s, ClickHouse Cloud 59-core node 19.8s, BigQuery 2,000 slots 26.2s, Databricks Large 28.9s, Redshift Serverless 128 RPU 30.7s."
   },
   {
@@ -283,6 +294,7 @@
       "DuckDB",
       "DataFusion"
     ],
+    "vendor": "Polars",
     "comment": "Our calculation from raw results published by Polars. Query 18 is excluded because DataFusion ran out of memory on it.",
     "evidence": "Computed from raw results in github.com/pola-rs/polars-2.0-benchmark, SF100 on c7a.4xlarge, sum of best-of-5 over 21 queries (q18 excluded, DataFusion OOM): Polars 2.0 34.6s, DuckDB 1.5.6 50.2s, DataFusion 54 78.0s. DuckDB 2.0 alpha not counted."
   },
@@ -296,6 +308,7 @@
       "DuckDB",
       "DataFusion"
     ],
+    "vendor": "Polars",
     "comment": "Our calculation from raw results published by Polars. Queries 67 and 72 are excluded because DataFusion timed out.",
     "evidence": "Computed from raw results in github.com/pola-rs/polars-2.0-benchmark, SF100 on c7a.4xlarge, sum of best-of-5 over 97 queries (q67, q72 excluded, DataFusion timeouts): Polars 2.0 85.8s, DuckDB 1.5.6 112.7s, DataFusion 54 198.5s. DuckDB 2.0 alpha not counted."
   },
@@ -310,6 +323,7 @@
       "Apache Spark",
       "Dask"
     ],
+    "vendor": "Polars",
     "comment": "SF-100 result. At the smaller SF-10 size the top two swap: Polars streaming beats DuckDB.",
     "evidence": "Republished 'Updated PDS-H benchmark results (May 2025)', SF-100 total_time table: DuckDB 1.3.0 19.65s, Polars 1.30 streaming 23.94s (in-memory 152.27s not counted separately), PySpark 4.0 312.43s, Dask 2025.5.1 548.52s. At SF-10 Polars streaming is first (3.89s vs DuckDB 5.87s)."
   },
@@ -323,6 +337,7 @@
       "ClickHouse",
       "Apache Druid"
     ],
+    "vendor": "StarRocks",
     "comment": "The page has no publication date; we use the release date of the newest version tested.",
     "evidence": "Rerun on the same docs page, SSB-Flat 100 GB, SUM row of the Test results table: StarRocks 3.5.0 992ms, ClickHouse 25.3.3.42 1858ms, Apache Druid 33.0.0 4710ms. Page has no publication date; date is the release date of the newest tested build (StarRocks 3.5.0, 2025-06-13)."
   },
@@ -350,6 +365,7 @@
       "StarRocks",
       "Trino"
     ],
+    "vendor": "Exasol",
     "comment": "Published by Exasol about its own product. ClickHouse is left out because it completed only 18 of 22 queries. Trino's last place comes from the text, not a listed time.",
     "evidence": "Exasol-authored. Concurrency series, 1 node, SF50, 1 stream, median of 5 runs, totals from the text: Exasol 22.4s, DuckDB 81.5s, StarRocks 87.4s; Trino placed last from the text stating it is slowest in every configuration (its 1-stream total is only in Figure 1). ClickHouse left out: it completed only 18 of 22 queries (95.5s over the subset)."
   },
@@ -362,6 +378,7 @@
       "MySQL HeatWave",
       "Amazon Aurora"
     ],
+    "vendor": "MySQL HeatWave",
     "comment": "Analyst article favourable to Oracle that doesn't say who ran the test. Transaction speed was equal, so the analytics half decides. One of its throughput sentences appears to swap the two figures.",
     "evidence": "Analyst article on Oracle's MySQL HeatWave launch, vendor-favourable; it does not name who ran the test. CH-benCHmark 100G: OLTP equal (0.02 s latency, 30K transactions/min for both), so the OLAP side decides: 4 concurrent OLAP sessions, HeatWave 35 s vs Aurora db.r5.8xlarge 632 s latency (18x). The OLAP throughput sentence claims 110x for HeatWave but prints .06 for HeatWave and 6.6 for Aurora, apparently swapped."
   },
@@ -858,6 +875,7 @@
       "Apache DataFusion Comet",
       "Apache Spark"
     ],
+    "vendor": "Onehouse Quanton",
     "comment": "Run and published by Onehouse, which sells Quanton. One round, no warmup. AWS EMR leaves out Q30; Comet and Gluten were tuned, and Comet ran Q14a/b separately. Photon ran on Spark 4.2, the rest on Spark 4.1.",
     "evidence": "Benchmarks page, TPC-DS section (updated November 2026, day not given; dated 2026-11-01), 10 TB, 99 queries as 103 statements, 11 x m8gd.4xlarge, total runtime as text: Quanton (Spark 4.1) 1,480 s, Databricks Photon (DBR 19) 1,892 s, AWS EMR 8.1 4,725 s, Gluten 1.7 tuned 7,219 s, Comet 1.2.0 tuned 7,508 s, OSS Spark 4.1.3 10,506 s. Tuned figures used for Comet and Gluten, as the page headline does. The September 2026 Spark 3.5 run on the same page is replaced by this one. TPCx-BB, TPC-DI, LakeLoader and compaction sections skipped: ratios vs Spark only, undated. Replaces the DataFlint write-up of the same Onehouse runs (medium.com/@menishmueli, 2026-11-25; earlier Quanton build, 1,810 s), which was match 78 and is dropped so the runs count once; this page adds Photon, EMR and Gluten."
   },
@@ -995,6 +1013,7 @@
       "Snowflake",
       "Databricks"
     ],
+    "vendor": "Lakeserve",
     "comment": "Vendor-run by the Lakeserve team. One 64-vCPU machine per engine, Iceberg tables in S3; Snowflake Large and Databricks Medium sized to about 64 vCPU. Databricks timed from its query history.",
     "evidence": "Single-node class, warm protocol (median of 3 passes, result caches off), \"Total time\" over the statements every engine answered (data.json from the page, raw CSVs at github.com/contrastdata/lakeserve-benchmarks): all 22 queries: Lakeserve 0.1.10 6.28 s, DuckDB 2.0.1 on Iceberg 8.91 s, ClickHouse 26.11 on Iceberg 24.80 s, Snowflake Large 26.62 s, Databricks SQL Serverless Medium 39.64 s. Cold pass gives Lakeserve, DuckDB, Snowflake, ClickHouse, Databricks (16.8 / 24.0 / 49.8 / 54.2 / 78.8 s)."
   },
@@ -1010,6 +1029,7 @@
       "DuckDB",
       "Databricks"
     ],
+    "vendor": "Lakeserve",
     "comment": "Vendor-run by the Lakeserve team. One 64-vCPU machine per engine, Iceberg tables in S3; Snowflake Large and Databricks Medium sized to about 64 vCPU. ClickHouse on Iceberg didn't finish and is left out. DuckDB answers to 2 queries differ from Lakeserve's; review pending.",
     "evidence": "Single-node class, warm protocol (median of 3 passes, result caches off), \"Total time\" over the statements every engine answered (data.json from the page, raw CSVs at github.com/contrastdata/lakeserve-benchmarks): all 22 queries: Lakeserve 71.22 s, Snowflake 154.76 s, DuckDB 193.32 s, Databricks 199.43 s. ClickHouse on Iceberg shown as not finished."
   },
@@ -1026,6 +1046,7 @@
       "Databricks",
       "ClickHouse"
     ],
+    "vendor": "Lakeserve",
     "comment": "Vendor-run by the Lakeserve team. One 64-vCPU machine per engine, Iceberg tables in S3; Snowflake Large and Databricks Medium sized to about 64 vCPU. ClickHouse 26.11 rejects 9 of 103 statements, so totals cover the other 94. Queries derived from TPC-DS.",
     "evidence": "Single-node class, warm protocol (median of 3 passes, result caches off), \"Total time\" over the statements every engine answered (data.json from the page, raw CSVs at github.com/contrastdata/lakeserve-benchmarks): 94 of 103 statements (ClickHouse rejects q14a, q33, q47, q56, q57, q58, q60, q71, q75): Lakeserve 26.81 s, DuckDB 27.74 s, Snowflake 114.48 s, Databricks 144.79 s, ClickHouse on Iceberg 190.42 s."
   },
@@ -1041,6 +1062,7 @@
       "Snowflake",
       "Databricks"
     ],
+    "vendor": "Lakeserve",
     "comment": "Vendor-run by the Lakeserve team. One 64-vCPU machine per engine, Iceberg tables in S3; Snowflake Large and Databricks Medium sized to about 64 vCPU. ClickHouse on Iceberg didn't finish and is left out. Queries derived from TPC-DS.",
     "evidence": "Single-node class, warm protocol (median of 3 passes, result caches off), \"Total time\" over the statements every engine answered (data.json from the page, raw CSVs at github.com/contrastdata/lakeserve-benchmarks): all 103 statements: Lakeserve 214.95 s, DuckDB 236.13 s, Snowflake 324.77 s, Databricks 503.79 s."
   }

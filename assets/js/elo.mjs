@@ -3,7 +3,8 @@
 // See docs/elo/spec.md for the algorithm.
 
 // halfLife is in years: a match's weight halves for every halfLife years it predates asOf.
-export const DEFAULTS = { k: 32, initial: 1500, halfLife: 2 };
+// vendorWeight / clickbenchWeight: source factors (docs/elo/spec.md, "Source weight").
+export const DEFAULTS = { k: 32, initial: 1500, halfLife: 2, vendorWeight: 0.6, clickbenchWeight: 0.8 };
 
 const DAY_MS = 86400000;
 const YEAR_DAYS = 365.25;
@@ -13,6 +14,23 @@ export function matchWeight(date, asOf, halfLife = DEFAULTS.halfLife) {
   if (!halfLife || !Number.isFinite(halfLife) || !asOf) return 1;
   const ageDays = (Date.parse(asOf) - Date.parse(date)) / DAY_MS;
   return ageDays > 0 ? Math.pow(0.5, ageDays / (halfLife * YEAR_DAYS)) : 1;
+}
+
+// Factor for who produced a match: its maker's own report when the vendor is ranked, ClickBench, or neither.
+// Judged on the report's full ranking, before any playground cut.
+export function sourceWeight(match, { vendorWeight = DEFAULTS.vendorWeight, clickbenchWeight = DEFAULTS.clickbenchWeight } = {}) {
+  if (match.vendor && match.ranking.flat().includes(match.vendor)) return vendorWeight;
+  if (match.workload === 'ClickBench') return clickbenchWeight;
+  return 1;
+}
+
+// Match-log label for a reduced source weight, e.g. "Vendor-run (Polars): counts 3/5"; '' at full weight.
+export function sourceNote(match) {
+  const sw = match.sourceWeight ?? 1;
+  if (sw >= 1) return '';
+  const share = `counts ${Math.round(sw * 5)}/5`;
+  if (match.workload === 'ClickBench') return `ClickBench: ${share}`;
+  return match.vendor ? `Vendor-run (${match.vendor}): ${share}` : share;
 }
 
 export function expected(ra, rb) {
@@ -45,7 +63,7 @@ function places(ranking) {
 const byDateThenId = (a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : a.id - b.id);
 
 export function computeRatings(allMatches, opts = {}) {
-  const { k, initial, workload, halfLife, playground, playgroundOf = {} } = { ...DEFAULTS, ...opts };
+  const { k, initial, workload, halfLife, playground, playgroundOf = {}, vendorWeight, clickbenchWeight } = { ...DEFAULTS, ...opts };
   // Reference date: newest match in the whole file, so every workload view shares one clock.
   const asOf = opts.asOf ?? allMatches.reduce((max, m) => (m.date > max ? m.date : max), '');
   const ratings = {};
@@ -54,7 +72,8 @@ export function computeRatings(allMatches, opts = {}) {
 
   const sorted = allMatches
     .filter((m) => !workload || workload === 'All' || m.workload === workload)
-    .map((m) => {
+    .map((full) => {
+      const m = { ...full, sourceWeight: sourceWeight(full, { vendorWeight, clickbenchWeight }) };
       if (!playground) return m;
       const inLeague = (e) => {
         if (!playgroundOf[e]) throw new Error(`Match ${m.id}: engine "${e}" has no playground`);
@@ -92,7 +111,7 @@ export function computeRatings(allMatches, opts = {}) {
       }
     }
 
-    const weight = matchWeight(match.date, asOf, halfLife);
+    const weight = matchWeight(match.date, asOf, halfLife) * match.sourceWeight;
     const scale = n > 1 ? (weight * k) / (n - 1) : 0;
     for (const name of names) {
       const d = deltas[name] * scale;

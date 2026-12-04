@@ -28,6 +28,7 @@ export function normalizeCandidate(c, aliases, known) {
     workload: String(c.workload ?? '').trim(),
     scale: String(c.scale ?? '').trim(),
     ranking: (c.ranking ?? []).map((e) => (Array.isArray(e) ? e.map(fix) : fix(e))),
+    vendor: String(c.vendor ?? '').trim() ? fix(String(c.vendor).trim()) : '',
   };
 }
 
@@ -103,8 +104,11 @@ export function mergeCandidates(existing, candidates, { aliases = {}, today = ne
   for (const c of fresh) {
     if (smaller.has(c)) { skipped.push({ candidate: c, reason: 'all its engines finished in the same order at a larger scale that day' }); continue; }
     const comment = String(c.comment ?? '').trim();
+    // vendor counts only when the publisher's own engine is ranked (docs/elo/spec.md, "Source weight").
+    const vendor = c.vendor && c.ranking.flat().includes(c.vendor) ? c.vendor : '';
     added.push({
       id: nextId++, date: c.date, source: c.source, workload: c.workload, ...(c.scale && { scale: c.scale }), ranking: c.ranking,
+      ...(vendor && { vendor }),
       ...(comment && { comment }), evidence: c.evidence,
     });
   }
@@ -135,7 +139,10 @@ For each report:
 4. evidence = one sentence saying which figure or table the order came from.
 5. comment = a plain-language caveat shown to visitors, at most 280 characters: who ran the test if a
    vendor did, what was left out, known defects. Empty string if there is nothing to warn about.
-6. scale = the data scale (e.g. "SF 10") when the entry is one scale of such a list of runs, otherwise
+6. vendor = the engine whose maker ran, published or paid for the report (its own blog or docs, a
+   sponsored study, a consultancy that sells it), exactly as spelled in ranking. Empty string when the
+   publisher is independent or none of its products is in the ranking. Vendor reports count 3/5 as much.
+7. scale = the data scale (e.g. "SF 10") when the entry is one scale of such a list of runs, otherwise
    an empty string.
 
 Skip a report if you cannot determine a clear order or if it is not public. These reports are already
@@ -159,7 +166,7 @@ export const OUTPUT_SCHEMA = {
       items: {
         type: 'object',
         additionalProperties: false,
-        required: ['date', 'source', 'workload', 'scale', 'ranking', 'comment', 'evidence'],
+        required: ['date', 'source', 'workload', 'scale', 'ranking', 'vendor', 'comment', 'evidence'],
         properties: {
           date: { type: 'string', description: 'Publication date, YYYY-MM-DD' },
           source: { type: 'string', description: 'Report URL' },
@@ -170,6 +177,7 @@ export const OUTPUT_SCHEMA = {
             description: 'Fastest first. A nested array means a tie.',
             items: { anyOf: [{ type: 'string' }, { type: 'array', items: { type: 'string' } }] },
           },
+          vendor: { type: 'string', description: 'Engine in ranking whose maker ran or paid for the report; empty if independent.' },
           comment: { type: 'string', description: 'Caveat for visitors, at most 280 characters; empty if none.' },
           evidence: { type: 'string' },
         },

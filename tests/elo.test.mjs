@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { computeRatings, expected, workloads, PLAYGROUNDS } from '../assets/js/elo.mjs';
+import { computeRatings, expected, workloads, sourceNote, PLAYGROUNDS } from '../assets/js/elo.mjs';
 
 const m = (id, date, ranking, workload = 'TPC-H') => ({ id, date, ranking, workload, source: 'https://example.com' });
 const sum = (r) => Object.values(r).reduce((a, b) => a + b.rating, 0);
@@ -147,4 +147,43 @@ test('real data: every engine has a known playground and both leagues are non-em
   const playgroundOf = Object.fromEntries(Object.entries(engines).map(([e, v]) => [e, v.playground]));
   for (const [e, p] of Object.entries(playgroundOf)) assert.ok(PLAYGROUNDS.includes(p), `${e}: playground ${p}`);
   for (const p of PLAYGROUNDS) assert.ok(computeRatings(data, { playground: p, playgroundOf }).matches.length > 0, p);
+});
+
+test('source weight: a vendor match counts 3/5 when the vendor is ranked, ClickBench 4/5, others 5/5', () => {
+  const opts = { halfLife: Infinity };
+  const plain = computeRatings([m(1, '2024-01-01', ['A', 'B'])], opts);
+  assert.equal(plain.matches[0].weight, 1);
+  assert.equal(plain.matches[0].sourceWeight, 1);
+  const vendor = computeRatings([{ ...m(1, '2024-01-01', ['A', 'B']), vendor: 'A' }], opts);
+  assert.equal(vendor.matches[0].sourceWeight, 0.6);
+  assert.equal(vendor.matches[0].weight, 0.6);
+  assert.ok(Math.abs(vendor.ratings.A.rating - (1500 + 16 * 0.6)) < 1e-9);
+  const other = computeRatings([{ ...m(1, '2024-01-01', ['A', 'B']), vendor: 'Z' }], opts);
+  assert.equal(other.matches[0].weight, 1, 'a vendor report that ranks only other products counts in full');
+  const cb = computeRatings([m(1, '2024-01-01', ['A', 'B'], 'ClickBench')], opts);
+  assert.equal(cb.matches[0].weight, 0.8);
+});
+
+test('source weight multiplies the decay, uses the full ranking, and can be turned off', () => {
+  const data = [{ ...m(1, '2022-01-01', ['V', 'A', 'B']), vendor: 'V' }, m(2, '2024-01-01', ['A', 'B'])];
+  const { matches } = computeRatings(data, { asOf: '2024-01-01', halfLife: 2 });
+  assert.ok(Math.abs(matches[0].weight - 0.6 * 0.5 ** (730 / 730.5)) < 1e-12);
+  const cut = computeRatings(data, { halfLife: Infinity, playground: 'Engines', playgroundOf: { V: 'Table formats', A: 'Engines', B: 'Engines' } });
+  assert.equal(cut.matches[0].sourceWeight, 0.6, 'the vendor is judged on the report, not the playground cut');
+  const off = computeRatings(data, { halfLife: Infinity, vendorWeight: 1, clickbenchWeight: 1 });
+  assert.deepEqual(off.matches.map((x) => x.weight), [1, 1]);
+});
+
+test('matches.json: every vendor is an engine in its own ranking', () => {
+  const data = JSON.parse(readFileSync(new URL('../data/elo/matches.json', import.meta.url)));
+  for (const x of data.filter((d) => 'vendor' in d)) {
+    assert.ok(x.ranking.flat().includes(x.vendor), `match ${x.id}: vendor "${x.vendor}" is not in its ranking`);
+  }
+});
+
+test('sourceNote labels reduced weights for the match log', () => {
+  const run = (m) => computeRatings([m], { halfLife: Infinity }).matches[0];
+  assert.equal(sourceNote(run({ ...m(1, '2024-01-01', ['A', 'B']), vendor: 'A' })), 'Vendor-run (A): counts 3/5');
+  assert.equal(sourceNote(run(m(1, '2024-01-01', ['A', 'B'], 'ClickBench'))), 'ClickBench: counts 4/5');
+  assert.equal(sourceNote(run(m(1, '2024-01-01', ['A', 'B']))), '');
 });

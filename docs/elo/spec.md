@@ -19,6 +19,11 @@ result is not counted two or three times. A scale stays a match of its own when 
 larger match lacks, or when its engines finished in a different order: some products do better on small
 data than on large. The scale is shown next to the workload in the match log and does not affect ratings. ClickBench
 matches use `scale` for the machine instead (see "ClickBench matches").
+An optional `vendor` names the engine whose maker ran, published or paid for the report (its own blog or
+docs, a sponsored study, a consultancy that sells it), spelled as in `ranking`. Leave it out when no engine in
+the ranking is the publisher's (independent blogs, papers, BenchBox, a vendor report that ranks only other
+products). It lowers the match's weight (see "Source weight").
+
 Two optional text fields explain a match. `comment` is a short plain-language caveat for visitors
 (at most 280 characters: who ran it, what was left out, known defects) and is always visible in the
 match log. `evidence` is the longer record of which table or figure the order came from; the log
@@ -44,6 +49,13 @@ Initial data is imported from the existing "RAW" sheet (19 matches, 2022-01 → 
   - `halfLife: Infinity` (or `0`/`null`) turns decay off (`w = 1`, plain ELO).
   - Decay scales each match's update; it does not pull ratings back toward 1500, so an inactive
     engine keeps its rating. Ratings stay zero-sum.
+- **Source weight:** a match's weight is its decay times a factor for who produced it:
+  - **3/5** (`vendorWeight`, 0.6) when `vendor` is set and that engine is in the report's full ranking (before any playground cut): the
+    maker's own benchmark tends to favour its own product.
+  - **4/5** (`clickbenchWeight`, 0.8) for ClickBench matches: run by ClickHouse with public, uniform scoring
+    and entries mostly submitted by each system's maker, so meant to be vendor neutral but with some bias.
+  - **5/5** (1) for everything else: independent reports, and vendor reports that rank only other products.
+  The match log shows the factor next to the weight. `vendorWeight: 1, clickbenchWeight: 1` turns it off.
 - **Playgrounds** are separate leagues: products of different kinds (query engines vs lakehouse
   table formats) are not rated against each other. Each engine's playground is the `playground`
   field in `data/elo/engines.json` (`Engines` or `Table formats`). Ratings are computed for one
@@ -52,9 +64,10 @@ Initial data is imported from the existing "RAW" sheet (19 matches, 2022-01 → 
   mixes playgrounds therefore counts as one match per playground. `asOf` is still the newest match
   date in the whole file. With no `playground` option every engine is in one league (used by tests).
 - The engine is a pure function:
-  `computeRatings(matches, {k, initial, workload?, halfLife?, asOf?, playground?, playgroundOf?}) → {ratings, history, matches}`
-  where `playgroundOf` maps engine → playground; each returned match carries its `weight`
-  and its cut-down `ranking`.
+  `computeRatings(matches, {k, initial, workload?, halfLife?, asOf?, playground?, playgroundOf?, vendorWeight?, clickbenchWeight?}) → {ratings, history, matches}`
+  where `playgroundOf` maps engine → playground; each returned match carries its `weight` (decay ×
+  source factor), its `sourceWeight` factor and its cut-down `ranking`. Options `vendorWeight` and
+  `clickbenchWeight` set the source factors.
 
 ## Page
 `/rankings/`:
@@ -67,7 +80,8 @@ Initial data is imported from the existing "RAW" sheet (19 matches, 2022-01 → 
 2. Leaderboard table: rank, engine, rating, Δ from last match, W-L-D (pairwise), matches played, last match date.
    Hovering over a column heading with a dotted underline explains it.
 3. Rating history chart for the top engines (inline SVG, no external libs).
-4. Match log, newest first, with result order, rating change per engine, match weight, source link,
+4. Match log, newest first, with result order, rating change per engine, match weight (and its source factor when
+   below 5/5, e.g. "Vendor-run (Polars): counts 3/5"), source link,
    and the match's `comment` and `evidence` when it has them.
 5. "How to add a report" note linking the data file on GitHub.
 6. Discussion: one GitHub Discussions thread for the page, through giscus (the only third-party widget here; needs a
