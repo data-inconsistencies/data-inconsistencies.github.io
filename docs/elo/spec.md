@@ -20,7 +20,7 @@ larger match lacks, or when its engines finished in a different order: some prod
 data than on large. The scale is shown next to the workload in the match log and does not affect ratings. ClickBench
 matches use `scale` for the machine instead (see "ClickBench matches").
 An optional `vendor` names the engine whose maker ran, published or paid for the report (its own blog or
-docs, a sponsored study, a consultancy that sells it), spelled as in `ranking`. Leave it out when no engine in
+docs, a sponsored study, a consultancy that sells it, an analyst article written in its favour), spelled as in `ranking`. Leave it out when no engine in
 the ranking is the publisher's (independent blogs, papers, BenchBox, a vendor report that ranks only other
 products). It lowers the match's weight (see "Source weight").
 

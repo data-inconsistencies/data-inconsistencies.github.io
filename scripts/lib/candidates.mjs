@@ -140,7 +140,7 @@ For each report:
 5. comment = a plain-language caveat shown to visitors, at most 280 characters: who ran the test if a
    vendor did, what was left out, known defects. Empty string if there is nothing to warn about.
 6. vendor = the engine whose maker ran, published or paid for the report (its own blog or docs, a
-   sponsored study, a consultancy that sells it), exactly as spelled in ranking. Empty string when the
+   sponsored study, a consultancy that sells it, an analyst article written in its favour), exactly as spelled in ranking. Empty string when the
    publisher is independent or none of its products is in the ranking. Vendor reports count 3/5 as much.
 7. scale = the data scale (e.g. "SF 10") when the entry is one scale of such a list of runs, otherwise
    an empty string.
