@@ -75,6 +75,7 @@ function summarize({ added, skipped, superseded }, stats) {
     for (const m of added) {
       const order = m.ranking.map((e) => (Array.isArray(e) ? `(${e.join(' = ')})` : e)).join(' > ');
       lines.push(`- **#${m.id} ${m.workload}, ${m.date}**: ${order}`, `  - ${m.source}`, `  - Evidence: ${m.evidence}`);
+      if (m.vendor) lines.push(`  - Vendor-run (${m.vendor}): counts 3/5`);
     }
   } else {
     lines.push('No new matches found.');

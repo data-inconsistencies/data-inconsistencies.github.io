@@ -18,7 +18,8 @@ Hugo Blox (Tailwind v4, `github.com/HugoBlox/kit/modules/blox`) landing site, de
 
 ## ELO rankings
 - Data: `data/elo/matches.json` (one object per benchmark report; `ranking` is 1st → last, nested array = tie).
-  Every match needs a unique `id`, ISO `date`, public `source` URL, and `workload`.
+  Every match needs a unique `id`, ISO `date`, public `source` URL, and `workload`. Set `vendor` (a ranked engine) when its
+  maker ran or paid for the report: it counts 3/5, ClickBench 4/5, everything else 5/5 (`sourceWeight` in `elo.mjs`).
 - Engine: `assets/js/elo.mjs` — pure ES module shared by the page and the tests. Keep it dependency-free.
 - Page: `content/rankings/index.md` + `layouts/rankings/single.html` (ratings computed client-side). For crawlers,
   `npm run snapshot` (`scripts/lib/snapshot.mjs`) writes the default view to `data/elo/snapshot.json` (gitignored) and
