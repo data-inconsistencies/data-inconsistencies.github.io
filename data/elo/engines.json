@@ -47,6 +47,12 @@
     "bestFor": "Streaming upserts and CDC into a data lake",
     "playground": "Table formats"
   },
+  "Apache Iceberg": {
+    "url": "https://iceberg.apache.org/",
+    "description": "Open table format for huge analytic tables, with schema evolution, hidden partitioning and time travel.",
+    "bestFor": "Shared tables read and written by many engines (Spark, Trino, Flink, warehouses)",
+    "playground": "Table formats"
+  },
   "Apache Spark": {
     "url": "https://spark.apache.org/",
     "description": "Open-source distributed engine for batch SQL, streaming and machine learning.",
