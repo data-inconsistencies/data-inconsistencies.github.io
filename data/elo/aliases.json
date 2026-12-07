@@ -37,5 +37,6 @@
   "EMR": "Amazon EMR",
   "Gluten": "Apache Gluten",
   "Comet": "Apache DataFusion Comet",
-  "DataFusion Comet": "Apache DataFusion Comet"
+  "DataFusion Comet": "Apache DataFusion Comet",
+  "Iceberg": "Apache Iceberg"
 }

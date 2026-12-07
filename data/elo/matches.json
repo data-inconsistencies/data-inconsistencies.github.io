@@ -1065,5 +1065,38 @@
     "vendor": "Lakeserve",
     "comment": "Vendor-run by the Lakeserve team. One 64-vCPU machine per engine, Iceberg tables in S3; Snowflake Large and Databricks Medium sized to about 64 vCPU. ClickHouse on Iceberg didn't finish and is left out. Queries derived from TPC-DS.",
     "evidence": "Single-node class, warm protocol (median of 3 passes, result caches off), \"Total time\" over the statements every engine answered (data.json from the page, raw CSVs at github.com/contrastdata/lakeserve-benchmarks): all 103 statements: Lakeserve 214.95 s, DuckDB 236.13 s, Snowflake 324.77 s, Databricks 503.79 s."
+  },
+  {
+    "id": 90,
+    "date": "2022-06-16",
+    "source": "https://databeans-blogs.medium.com/delta-vs-iceberg-performance-as-a-decisive-criteria-add7bcdde03d",
+    "workload": "TPC-DS",
+    "ranking": [
+      "Delta Lake",
+      "Apache Iceberg"
+    ],
+    "vendor": "Delta Lake",
+    "comment": "Run by Databeans, a consultancy that worked with Databricks on its June 2022 Data+AI Summit benchmarks. Delta Lake 1.0 vs Iceberg 0.13.0 on Spark, using the Delta project's TPC-DS kit extended for Iceberg. Scale factor not stated in the text.",
+    "evidence": "Read December 2026. Text figures (charts are images): load + 99 queries 1.68 h Delta vs 5.99 h Iceberg (3.5x). Load from Parquet: Delta 1.3x faster (1.5x on store_sales, about equal on customer). Queries (average of 3 runs): 1.14 h vs 5.27 h (4.5x); q34, q41, q46, q68 within 1 s, Delta faster on all others, up to 66x on q72."
+  },
+  {
+    "id": 91,
+    "date": "2025-10-28",
+    "source": "https://olake.io/blog/databricks-vs-iceberg/",
+    "workload": "TPC-H",
+    "scale": "SF 1000",
+    "ranking": [
+      [
+        "Amazon EMR",
+        "Apache Iceberg"
+      ],
+      [
+        "Databricks",
+        "Delta Lake"
+      ]
+    ],
+    "vendor": "Apache Iceberg",
+    "comment": "Published by OLake, which sells Iceberg ingestion. Whole stacks on different clouds: Spark on AWS EMR over Iceberg (Glue catalog, 3 ARM core nodes) vs Databricks on GCP over Delta (2 workers). Iceberg side ran with vectorized reads off.",
+    "evidence": "Read December 2026. 22 TPC-H queries run once, sequentially: Iceberg on EMR 9,132.47 s vs Databricks on Delta 11,163.94 s (Iceberg 18.2% faster). By category Iceberg leads on aggregations, subqueries and joins; Databricks 0.2-3.3% faster on group-by and top-N. Ingestion (OLake 12 h vs single-stream JDBC 25.7 h) compares loaders, not formats, so it is not counted."
   }
 ]
