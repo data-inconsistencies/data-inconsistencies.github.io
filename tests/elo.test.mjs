@@ -54,6 +54,15 @@ test('workload filter only uses matching matches', () => {
   assert.deepEqual(workloads(data), ['SSB', 'TPC-H']);
 });
 
+test('unrated workloads are kept out of ratings, match log and workload list', () => {
+  const data = [m(1, '2024-01-01', ['A', 'B'], 'TPC-H'), m(2, '2024-01-02', ['C', 'D'], 'CH-benCHmark')];
+  const { ratings, matches } = computeRatings(data);
+  assert.deepEqual(Object.keys(ratings).sort(), ['A', 'B']);
+  assert.deepEqual(matches.map((x) => x.id), [1]);
+  assert.deepEqual(workloads(data), ['TPC-H']);
+  assert.deepEqual(computeRatings(data, { workload: 'CH-benCHmark' }).matches, []);
+});
+
 test('history records one point per engine per match, plus per-match deltas', () => {
   const { ratings, history, matches } = computeRatings([
     m(1, '2024-01-01', ['A', 'B']), m(2, '2024-02-01', ['A', 'C']),

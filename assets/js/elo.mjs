@@ -6,6 +6,10 @@
 // vendorWeight / clickbenchWeight: source factors (docs/elo/spec.md, "Source weight").
 export const DEFAULTS = { k: 32, initial: 1500, halfLife: 2, vendorWeight: 0.6, clickbenchWeight: 0.8 };
 
+// Workloads kept in matches.json but not rated or listed: too few reports to be worth a filter.
+export const UNRATED_WORKLOADS = ['CH-benCHmark'];
+const rated = (m) => !UNRATED_WORKLOADS.includes(m.workload);
+
 const DAY_MS = 86400000;
 const YEAR_DAYS = 365.25;
 
@@ -48,7 +52,7 @@ function keepOnly(ranking, keep) {
 }
 
 export function workloads(matches) {
-  return [...new Set(matches.map((m) => m.workload))].sort();
+  return [...new Set(matches.filter(rated).map((m) => m.workload))].sort();
 }
 
 // ranking: ["A", ["B","C"], "D"] -> [{engine:"A",place:1},{engine:"B",place:2},{engine:"C",place:2},{engine:"D",place:3}]
@@ -71,6 +75,7 @@ export function computeRatings(allMatches, opts = {}) {
   const matches = [];
 
   const sorted = allMatches
+    .filter(rated)
     .filter((m) => !workload || workload === 'All' || m.workload === workload)
     .map((full) => {
       const m = { ...full, sourceWeight: sourceWeight(full, { vendorWeight, clickbenchWeight }) };

@@ -25,7 +25,7 @@ Open this repo in Claude Code and ask:
 
 What it should do, and what to check it did:
 
-1. Search for TPC-H, TPC-DS, SSB, CH-benCHmark, Join Order Benchmark (JOB) and ClickBench-style
+1. Search for TPC-H, TPC-DS, SSB, Join Order Benchmark (JOB) and ClickBench-style
    comparisons of analytics engines published after the newest `date` in
    `data/elo/matches.json`. Include pages republished with new results. Skip
    benchmark.clickhouse.com itself: `npm run clickbench` keeps its monthly snapshot matches.
@@ -36,9 +36,8 @@ What it should do, and what to check it did:
    the match count 3/5 (spec, "Source weight").
    Add a `comment` (at most 280 characters, shown to visitors) when a reader should know something:
    vendor-run, engines or queries left out, different hardware, known defects.
-   - CH-benCHmark mixes transactions and analytics. Rank on the report's own headline measure; when
-     engines tie on one side (OLTP or OLAP), the other side decides. Skip it when the two disagree
-     and the report names no overall winner, and skip runs of only its OLTP half (that is TPC-C).
+   - Skip CH-benCHmark: too few reports to be worth a filter. Its one recorded match stays in
+     `matches.json` but is not rated (`UNRATED_WORKLOADS` in `elo.mjs`).
    - JOB means all 113 queries. Skip JOB-light, JOB-Complex, CEB, single-variant subsets, and papers
      that swap optimizers inside one engine.
    - BenchBox (`https://benchbox.dev/results/query?benchmark=tpch`, also `ssb`, `tpcds`, `joinorder`) is a

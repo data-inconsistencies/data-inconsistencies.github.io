@@ -41,7 +41,7 @@ sections:
       text: |
         Any single benchmark can mislead: whoever runs it picks the queries, the hardware and the rivals. Put many of them together and a clearer picture emerges.
 
-        Each rating sums up **whom an engine has beaten** across TPC-H, TPC-DS, SSB, CH-benCHmark and the Join Order Benchmark. It measures speed in published tests, not price or features.
+        Each rating sums up **whom an engine has beaten** across TPC-H, TPC-DS, SSB and the Join Order Benchmark. It measures speed in published tests, not price or features.
       button:
         text: Explore the live rankings
         url: rankings/

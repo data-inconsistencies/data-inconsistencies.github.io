@@ -117,7 +117,9 @@ test('get_engine works for every engine, and only lists workloads it played', as
   for (const engine of Object.keys(data.engines)) {
     const out = await call('get_engine', { engine });
     assert.equal(out.engine, engine);
-    assert.ok(out.standings.All, `${engine} has no overall standing`);
+    // Engines whose only matches are in an unrated workload (CH-benCHmark) have no standings.
+    if (rated(out.playground, 'All').ratings[engine]) assert.ok(out.standings.All, `${engine} has no overall standing`);
+    else assert.deepEqual(out.standings, {});
     for (const w of Object.keys(out.standings)) assert.ok(rated(out.playground, w).ratings[engine]);
   }
 });
