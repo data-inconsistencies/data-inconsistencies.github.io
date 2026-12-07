@@ -7,7 +7,7 @@
 { "id": 18,                                  // stable unique integer
   "date": "2024-04-17",                      // date the report was published
   "source": "https://pola.rs/posts/benchmarks/",
-  "workload": "TPC-H",                       // TPC-H | TPC-DS | SSB | ClickBench | CH-benCHmark | Join Order Benchmark | other
+  "workload": "TPC-H",                       // TPC-H | TPC-DS | SSB | ClickBench | Join Order Benchmark | other (CH-benCHmark: kept, not rated)
   "ranking": ["Polars", "DuckDB", "Apache Spark", "Dask", "Pandas", "Modin"] }  // 1st → last
 ```
 An optional `scale` (e.g. `"SF 10"`) marks one scale of a page that lists separate runs. On such a page
@@ -35,6 +35,9 @@ Initial data is imported from the existing "RAW" sheet (19 matches, 2022-01 → 
 
 ## Rating algorithm
 - Every engine starts at **1500**.
+- **Unrated workloads:** matches whose workload is in `UNRATED_WORKLOADS` (`elo.mjs`; now only
+  CH-benCHmark, which has too few reports to be worth a filter) stay in the data file but are skipped:
+  not rated, not in any match log, and not offered as a workload filter.
 - Matches are processed in (date, id) order.
 - An N-way match is decomposed into all N·(N-1)/2 pairs. For each pair,
   expected score `E = 1 / (1 + 10^((Rb - Ra)/400))`, actual `S` = 1 / 0.5 / 0.
@@ -72,7 +75,7 @@ Initial data is imported from the existing "RAW" sheet (19 matches, 2022-01 → 
 ## Page
 `/rankings/`:
 1. Playground switch (Engines by default, Table formats) and workload filter (All, TPC-H, TPC-DS, SSB,
-   ClickBench, CH-benCHmark, Join Order Benchmark, only workloads with matches in the chosen playground) —
+   ClickBench, Join Order Benchmark, only workloads with matches in the chosen playground) —
    recompute ratings from the filtered matches. Below the buttons, a short panel describes the chosen
    benchmark: what it is, its shape (tables, queries, schema), what it tests (joins, flat-table scans,
    optimizer, …) and a link. Text lives in `data/elo/workloads.json`; every workload needs an entry

@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { UNRATED_WORKLOADS } from '../assets/js/elo.mjs';
 import { readFileSync } from 'node:fs';
 import {
   normalizeUrl, canonicalEngine, normalizeCandidate, validateCandidate, mergeCandidates, buildPrompt,
@@ -66,14 +67,12 @@ test('aliases file maps only to engines spelled canonically elsewhere', () => {
   for (const [k, v] of Object.entries(a)) assert.notEqual(k, v);
 });
 
-test('CH-benCHmark and Join Order Benchmark are known workloads, offered to the search and allowed in its output', () => {
+test('Join Order Benchmark is offered to the search and allowed in its output; CH-benCHmark is not', () => {
   const prompt = buildPrompt(existing, { today: '2026-01-01' });
   const allowed = OUTPUT_SCHEMA.properties.matches.items.properties.workload.enum;
-  for (const w of ['CH-benCHmark', 'Join Order Benchmark']) {
-    assert.ok(WORKLOADS.includes(w), `${w} missing from WORKLOADS`);
-    assert.ok(allowed.includes(w), `${w} missing from OUTPUT_SCHEMA`);
-    assert.ok(prompt.includes(w), `${w} missing from the prompt`);
-  }
+  assert.ok(WORKLOADS.includes('Join Order Benchmark') && allowed.includes('Join Order Benchmark'));
+  assert.ok(prompt.includes('Join Order Benchmark'));
+  assert.ok(!WORKLOADS.includes('CH-benCHmark') && !allowed.includes('CH-benCHmark') && !prompt.includes('CH-benCHmark'));
 });
 
 test('mergeCandidates keeps a comment and drops an empty one', () => {
@@ -108,7 +107,7 @@ test('recorded comments are short, single-line text, and the defective-data matc
 
 test('every recorded match uses a known workload spelling', () => {
   const matches = JSON.parse(readFileSync(new URL('../data/elo/matches.json', import.meta.url)));
-  for (const m of matches) assert.ok(WORKLOADS.includes(m.workload), `match ${m.id}: unknown workload "${m.workload}"`);
+  for (const m of matches) assert.ok(WORKLOADS.includes(m.workload) || UNRATED_WORKLOADS.includes(m.workload), `match ${m.id}: unknown workload "${m.workload}"`);
 });
 
 const run = (scale, over = {}) => cand({ source: 'https://runs.test/query?sf=' + scale, scale: `SF ${scale}`, ...over });

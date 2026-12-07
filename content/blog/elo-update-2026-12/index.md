@@ -100,4 +100,4 @@ If you only want to know who's actually been winning new benchmarks this month: 
 
 ## Help me find the next one
 
-If you've published, or come across, a TPC-H, TPC-DS, SSB, Join Order Benchmark or CH-benCHmark comparison of analytics engines, send it my way. The full leaderboard and every match, with sources, are on the [rankings page](/rankings/).
+If you've published, or come across, a TPC-H, TPC-DS, SSB or Join Order Benchmark comparison of analytics engines, send it my way. The full leaderboard and every match, with sources, are on the [rankings page](/rankings/).

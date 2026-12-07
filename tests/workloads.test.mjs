@@ -2,12 +2,13 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { WORKLOADS } from '../scripts/lib/candidates.mjs';
+import { UNRATED_WORKLOADS } from '../assets/js/elo.mjs';
 
 const read = (p) => JSON.parse(readFileSync(new URL(p, import.meta.url)));
 const info = () => read('../data/elo/workloads.json');
 
 test('every workload that can be picked has a description, and "All" does too', () => {
-  const used = new Set(read('../data/elo/matches.json').map((m) => m.workload));
+  const used = new Set(read('../data/elo/matches.json').map((m) => m.workload).filter((w) => !UNRATED_WORKLOADS.includes(w)));
   for (const w of ['All', ...WORKLOADS.filter((w) => w !== 'other'), ...used]) {
     assert.ok(info()[w], `${w} has no entry in data/elo/workloads.json`);
   }
