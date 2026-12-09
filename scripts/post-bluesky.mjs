@@ -34,6 +34,11 @@ console.log(`${posts.length} new report(s) in ${FILE} between ${base} and ${head
 if (!posts.length) process.exit(0);
 
 const maxReports = Number(args['max-reports']);
+if (!Number.isInteger(maxReports) || maxReports < 1) {
+  // NaN would make the check below always false and post everything.
+  console.error(`--max-reports must be a positive integer, got "${args['max-reports']}"`);
+  process.exit(1);
+}
 if (posts.length > maxReports) {
   // Renumbered ids or a bulk import would otherwise flood the feed.
   console.log(`::warning::${posts.length} new reports is more than --max-reports ${maxReports}; not posting. Post by hand or rerun with a higher limit.`);
