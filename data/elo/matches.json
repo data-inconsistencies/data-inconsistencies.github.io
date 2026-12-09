@@ -1146,5 +1146,148 @@
     "vendor": "Redis",
     "comment": "Run by Redis to test its ADBC/SQL driver over Redis Search (Redis Software 8.8.0, RAM). SF 0.1 only, one m7g.2xlarge EC2 host per suite; DuckDB embedded in the client, the others as servers, so resource profiles differ. Informal, not official TPC results.",
     "evidence": "Read December 2026. Summary table, TPC-DS SF 0.1, all 99 queries completed and validated on every engine, sum of per-query complete-fetch medians (1 warm-up, 3 timed runs): DuckDB 1.0836 s, ClickHouse 4.1451 s, PostgreSQL 35.2434 s, Redis 78.2207 s. Source frozen at main e2080bc (includes driver PRs #905/#906); the same-day earlier run at 4b924c4 has the same order and is not counted again."
+  },
+  {
+    "id": 95,
+    "date": "2026-11-27",
+    "source": "https://wvlet.org/wvlet/docs/engines/wvlet-engine-performance",
+    "workload": "TPC-H",
+    "ranking": [
+      "DuckDB",
+      "Wvlet",
+      "DataFusion",
+      "Trino"
+    ],
+    "vendor": "Wvlet",
+    "comment": "Run by the Wvlet project: SF 10 Parquet on an Apple M5 Pro. DataFusion and Trino (single-node test harness, defaults) are references, each timed against DuckDB on another day.",
+    "evidence": "Results and references tables, total time relative to DuckDB: Wvlet 1.02x (2.12 s vs 2.07 s), DataFusion 55 1.90x, Trino 484 18.2x; geometric means give the same order."
+  },
+  {
+    "id": 96,
+    "date": "2026-11-27",
+    "source": "https://wvlet.org/wvlet/docs/engines/wvlet-engine-performance",
+    "workload": "TPC-DS",
+    "ranking": [
+      "Wvlet",
+      "DuckDB",
+      "DataFusion"
+    ],
+    "vendor": "Wvlet",
+    "comment": "Run by the Wvlet project: SF 10 Parquet on an Apple M5 Pro, all 99 queries. DataFusion is a reference timed against DuckDB on another day. Trino left out: it ran only 89 queries.",
+    "evidence": "Results and references tables, relative to DuckDB: Wvlet 0.91x total / 0.90x geomean (6.11 s vs 6.73 s), DataFusion 55 3.59x total / 1.73x geomean."
+  },
+  {
+    "id": 97,
+    "date": "2026-11-29",
+    "source": "https://github.com/robtandy/datafusion/blob/morsel-execution/benchmarks/morsel_tpch/sf5_22q_4way_clickhouse.md",
+    "workload": "TPC-H",
+    "ranking": [
+      "DuckDB",
+      "DataFusion",
+      "ClickHouse"
+    ],
+    "vendor": "DataFusion",
+    "comment": "Scorecard in a DataFusion contributor's fork: SF 5 Parquet, 8 ARM cores, warm cache. ClickHouse is clickhouse-local over Parquet. DataFusion is the stock release; the experimental morsel branch is not counted.",
+    "evidence": "Executive Summary, 22/22 geometric mean: DuckDB 2.0.1 302.2 ms, stock DataFusion (stock_default) 455.4 ms, ClickHouse 26.11 501.6 ms; sums of medians in the same order (7,668 / 12,819 / 18,704 ms)."
+  },
+  {
+    "id": 98,
+    "date": "2026-12-02",
+    "source": "https://benchbox.dev/results/query?benchmark=tpch&sf=0.1",
+    "workload": "TPC-H",
+    "scale": "SF 0.1",
+    "ranking": [
+      "DuckDB",
+      "Polars",
+      "DataFusion"
+    ],
+    "comment": "Runs on different machines (BenchBox hardware scores 5.24, 5.32 and unclassified). Very small data (about 100 MB).",
+    "evidence": "BenchBox run list, TPC-H SF 0.1, runs dated 2026-12-02, 22 queries, ordered by the \"Geomean latency\" column: DuckDB 6.3 ms, Polars 12.9 ms, DataFusion 18.0 ms. Run ids: 6c85a0fc, cce1ba20, 5a4c84ed."
+  },
+  {
+    "id": 99,
+    "date": "2026-12-02",
+    "source": "https://benchbox.dev/results/query?benchmark=tpch&sf=1.0",
+    "workload": "TPC-H",
+    "scale": "SF 1",
+    "ranking": [
+      "CedarDB",
+      "DuckDB",
+      "ClickHouse"
+    ],
+    "comment": "Full-spec runs (power, throughput, refresh); ClickHouse is clickhouse-local. Runs on different machines (BenchBox hardware scores 5.24, 4 and 4.32).",
+    "evidence": "BenchBox run list, TPC-H SF 1, runs dated 2026-12-02, 22 queries, ordered by the \"Geomean latency\" column: CedarDB 18 ms, DuckDB 39 ms, ClickHouse Local 144 ms. Run ids: 52cd0049, e720219b, 555f493a."
+  },
+  {
+    "id": 100,
+    "date": "2026-12-06",
+    "source": "https://benchbox.dev/results/query?benchmark=tpch&sf=0.01",
+    "workload": "TPC-H",
+    "scale": "SF 0.01",
+    "ranking": [
+      "DuckDB",
+      "Polars",
+      "DataFusion",
+      "Trino"
+    ],
+    "comment": "Runs on different machines (BenchBox hardware scores 4 and 5.24). Tiny data (about 10 MB).",
+    "evidence": "BenchBox run list, TPC-H SF 0.01, runs dated 2026-12-06, 22 queries, ordered by the \"Geomean latency\" column: DuckDB 4.0 ms, Polars 4.8 ms, DataFusion 8.4 ms, Trino 191 ms. Run ids: c5c6d016, 1d55928e, 3c5557f7, dcd4955d."
+  },
+  {
+    "id": 101,
+    "date": "2026-12-06",
+    "source": "https://benchbox.dev/results/query?benchmark=tpch&sf=0.1",
+    "workload": "TPC-H",
+    "scale": "SF 0.1",
+    "ranking": [
+      "DuckDB",
+      "Polars",
+      "DataFusion"
+    ],
+    "comment": "Runs on different machines (BenchBox hardware scores 6.72, unclassified and 5.24). Very small data (about 100 MB).",
+    "evidence": "BenchBox run list, TPC-H SF 0.1, runs dated 2026-12-06, 22 queries, ordered by the \"Geomean latency\" column: DuckDB 5.0 ms, Polars 11.2 ms, DataFusion 18.1 ms. Run ids: b2a8a07f, 6301b16f, dd553721."
+  },
+  {
+    "id": 102,
+    "date": "2026-12-06",
+    "source": "https://benchbox.dev/results/query?benchmark=tpch&sf=1.0",
+    "workload": "TPC-H",
+    "scale": "SF 1",
+    "ranking": [
+      "CedarDB",
+      "DuckDB",
+      "ClickHouse"
+    ],
+    "comment": "Full-spec runs (power, throughput, refresh); ClickHouse is clickhouse-local. Runs on different machines (BenchBox hardware scores 5.24 and 5.32).",
+    "evidence": "BenchBox run list, TPC-H SF 1, runs dated 2026-12-06, 22 queries, ordered by the \"Geomean latency\" column: CedarDB 22 ms, DuckDB 43 ms, ClickHouse Local 132 ms. Run ids: 4566f24d, a36aa9c3, c1a35550."
+  },
+  {
+    "id": 103,
+    "date": "2026-12-06",
+    "source": "https://benchbox.dev/results/query?benchmark=ssb&sf=0.01",
+    "workload": "SSB",
+    "scale": "SF 0.01",
+    "ranking": [
+      "DuckDB",
+      "Polars",
+      "DataFusion",
+      "Trino"
+    ],
+    "comment": "Runs on different machines (BenchBox hardware scores 6.72, 5.24 and 4). Tiny data (about 10 MB).",
+    "evidence": "BenchBox run list, SSB SF 0.01, runs dated 2026-12-06, 13 queries, ordered by the \"Geomean latency\" column: DuckDB 1.9 ms, Polars 3.9 ms, DataFusion 5.7 ms, Trino 137 ms. Run ids: d2aceaab, 7cd1c8a9, 783815e2, ffc734f2."
+  },
+  {
+    "id": 104,
+    "date": "2026-12-06",
+    "source": "https://benchbox.dev/results/query?benchmark=ssb&sf=0.1",
+    "workload": "SSB",
+    "scale": "SF 0.1",
+    "ranking": [
+      "DuckDB",
+      "DataFusion",
+      "Polars"
+    ],
+    "comment": "Runs on different machines (BenchBox hardware scores 5.24, 6.72 and 4.32). Very small data (about 100 MB).",
+    "evidence": "BenchBox run list, SSB SF 0.1, runs dated 2026-12-06, 13 queries, ordered by the \"Geomean latency\" column: DuckDB 3.5 ms, DataFusion 11.9 ms, Polars 20.0 ms. Run ids: 4aa7e607, 98114130, 8c0bd925."
   }
 ]

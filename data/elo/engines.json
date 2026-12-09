@@ -244,5 +244,11 @@
     "description": "Open-source (Apache-2.0) query engine in Rust that serves Iceberg tables as a database; Spark Connect compatible.",
     "bestFor": "Fast SQL over Iceberg tables in object storage",
     "playground": "Engines"
+  },
+  "Wvlet": {
+    "url": "https://wvlet.org/",
+    "description": "Query language that compiles to SQL, with its own JVM query engine for Parquet files.",
+    "bestFor": "Writing composable queries over local Parquet data",
+    "playground": "Engines"
   }
 }
