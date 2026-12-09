@@ -185,6 +185,12 @@
     "bestFor": "Business users building BI datasets without IT",
     "playground": "Engines"
   },
+  "Redis": {
+    "url": "https://redis.io/",
+    "description": "In-memory key-value data store; Redis Search adds secondary indexes and SQL access through an ADBC driver.",
+    "bestFor": "Low-latency caching and lookups, with light analytics over in-memory data",
+    "playground": "Engines"
+  },
   "Rockset": {
     "url": "https://rockset.com/",
     "description": "Real-time search and analytics database with converged indexing (acquired by OpenAI in 2024).",
