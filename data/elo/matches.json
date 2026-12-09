@@ -1098,5 +1098,53 @@
     "vendor": "Apache Iceberg",
     "comment": "Published by OLake, which sells Iceberg ingestion. Whole stacks on different clouds: Spark on AWS EMR over Iceberg (Glue catalog, 3 ARM core nodes) vs Databricks on GCP over Delta (2 workers). Iceberg side ran with vectorized reads off.",
     "evidence": "Read December 2026. 22 TPC-H queries run once, sequentially: Iceberg on EMR 9,132.47 s vs Databricks on Delta 11,163.94 s (Iceberg 18.2% faster). By category Iceberg leads on aggregations, subqueries and joins; Databricks 0.2-3.3% faster on group-by and top-N. Ingestion (OLake 12 h vs single-stream JDBC 25.7 h) compares loaders, not formats, so it is not counted."
+  },
+  {
+    "id": 92,
+    "date": "2026-12-08",
+    "source": "https://github.com/redis/redis-adbc-driver/blob/main/benchmarks/olap-release/results/main906-sf01-ec2-2026-12-08/README.md",
+    "workload": "SSB",
+    "scale": "SF 0.1",
+    "ranking": [
+      "DuckDB",
+      "ClickHouse",
+      "PostgreSQL",
+      "Redis"
+    ],
+    "vendor": "Redis",
+    "comment": "Run by Redis to test its ADBC/SQL driver over Redis Search (Redis Software 8.8.0, RAM). SF 0.1 only, one m7g.2xlarge EC2 host per suite; DuckDB embedded in the client, the others as servers, so resource profiles differ. Informal, not official TPC results.",
+    "evidence": "Read December 2026. Summary table, SSB SF 0.1, all 13 queries completed and validated on every engine, sum of per-query complete-fetch medians (1 warm-up, 3 timed runs): DuckDB 0.0695 s, ClickHouse 0.2430 s, PostgreSQL 0.2786 s, Redis 2.0288 s. Source frozen at main e2080bc (includes driver PRs #905/#906); the same-day earlier run at 4b924c4 has the same order and is not counted again."
+  },
+  {
+    "id": 93,
+    "date": "2026-12-08",
+    "source": "https://github.com/redis/redis-adbc-driver/blob/main/benchmarks/olap-release/results/main906-sf01-ec2-2026-12-08/README.md",
+    "workload": "TPC-H",
+    "scale": "SF 0.1",
+    "ranking": [
+      "DuckDB",
+      "ClickHouse",
+      "PostgreSQL",
+      "Redis"
+    ],
+    "vendor": "Redis",
+    "comment": "Run by Redis to test its ADBC/SQL driver over Redis Search (Redis Software 8.8.0, RAM). SF 0.1 only, one m7g.2xlarge EC2 host per suite; DuckDB embedded in the client, the others as servers, so resource profiles differ. Informal, not official TPC results.",
+    "evidence": "Read December 2026. Summary table, TPC-H SF 0.1, all 22 queries completed and validated on every engine, sum of per-query complete-fetch medians (1 warm-up, 3 timed runs): DuckDB 0.2173 s, ClickHouse 0.6365 s, PostgreSQL 1.1842 s, Redis 23.8779 s. Source frozen at main e2080bc (includes driver PRs #905/#906); the same-day earlier run at 4b924c4 has the same order and is not counted again."
+  },
+  {
+    "id": 94,
+    "date": "2026-12-08",
+    "source": "https://github.com/redis/redis-adbc-driver/blob/main/benchmarks/olap-release/results/main906-sf01-ec2-2026-12-08/README.md",
+    "workload": "TPC-DS",
+    "scale": "SF 0.1",
+    "ranking": [
+      "DuckDB",
+      "ClickHouse",
+      "PostgreSQL",
+      "Redis"
+    ],
+    "vendor": "Redis",
+    "comment": "Run by Redis to test its ADBC/SQL driver over Redis Search (Redis Software 8.8.0, RAM). SF 0.1 only, one m7g.2xlarge EC2 host per suite; DuckDB embedded in the client, the others as servers, so resource profiles differ. Informal, not official TPC results.",
+    "evidence": "Read December 2026. Summary table, TPC-DS SF 0.1, all 99 queries completed and validated on every engine, sum of per-query complete-fetch medians (1 warm-up, 3 timed runs): DuckDB 1.0836 s, ClickHouse 4.1451 s, PostgreSQL 35.2434 s, Redis 78.2207 s. Source frozen at main e2080bc (includes driver PRs #905/#906); the same-day earlier run at 4b924c4 has the same order and is not counted again."
   }
 ]
