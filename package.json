@@ -12,7 +12,8 @@
     "test": "node --test 'tests/*.test.mjs'",
     "find-matches": "node scripts/find-matches.mjs",
     "clickbench": "node scripts/clickbench.mjs",
-    "snapshot": "node scripts/snapshot.mjs"
+    "snapshot": "node scripts/snapshot.mjs",
+    "bluesky": "node scripts/post-bluesky.mjs"
   },
   "dependencies": {
     "@tailwindcss/cli": "^4.3.5",
