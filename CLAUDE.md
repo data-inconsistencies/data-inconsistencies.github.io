@@ -41,7 +41,8 @@ Hugo Blox (Tailwind v4, `github.com/HugoBlox/kit/modules/blox`) landing site, de
 - Bluesky: `.github/workflows/bluesky-new-matches.yaml` posts one Bluesky post per new report (new match ids grouped by
   `source`; ClickBench snapshots skipped) when `matches.json` changes on main. Text/facets/diff in `scripts/lib/bluesky.mjs`
   (pure, tests in `tests/bluesky.test.mjs`); `npm run bluesky -- --head <rev> --dry-run` previews. Secrets `BLUESKY_HANDLE`,
-  `BLUESKY_APP_PASSWORD`; without them it only prints. More than 5 new reports in one push is not posted (`--max-reports`).
+  `BLUESKY_APP_PASSWORD`; without them it only prints. More than 5 new reports in one push is not posted (`--max-reports`);
+  post such a batch by hand with the workflow's `max_reports` input.
 - Benchmark descriptions under the workload buttons: `data/elo/workloads.json` (a test fails if a workload has none).
 - Product links: `data/elo/engines.json` (url, one-line `description`, `bestFor` use case and `playground` per engine; a test fails if an ELO engine or field is missing). `playground` (`Engines` | `Table formats`, list in `PLAYGROUNDS` in `elo.mjs`) puts the engine in a separate league; set it when adding an engine. Shown as the "What it is" / "Best for" leaderboard columns.
   Engine names on /rankings/ link there and send GA4 event `engine_click`

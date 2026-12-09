@@ -5,7 +5,8 @@ name: Post new ELO matches to Bluesky
 # scripts/post-bluesky.mjs and scripts/lib/bluesky.mjs.
 # Setup: repo secrets BLUESKY_HANDLE (e.g. name.bsky.social) and BLUESKY_APP_PASSWORD (a Bluesky
 # app password, Settings > Privacy and security > App passwords). Without them the job prints the
-# posts and skips. Run it by hand (Actions > Run workflow) with dry_run to preview.
+# posts and skips. Run it by hand (Actions > Run workflow) with dry_run to preview,
+# or with max_reports to post a batch larger than 5.
 
 on:
   push:
@@ -20,6 +21,9 @@ on:
         description: Print the posts instead of sending them
         type: boolean
         default: true
+      max_reports:
+        description: Post at most this many reports; more means post none (default 5)
+        required: false
 
 permissions:
   contents: read
@@ -45,4 +49,5 @@ jobs:
           BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
           BASE: ${{ github.event_name == 'push' && github.event.before || inputs.base }}
           DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && '--dry-run' || '' }}
-        run: node scripts/post-bluesky.mjs ${BASE:+--base "$BASE"} $DRY_RUN
+          MAX_REPORTS: ${{ inputs.max_reports }}
+        run: node scripts/post-bluesky.mjs ${BASE:+--base "$BASE"} ${MAX_REPORTS:+--max-reports "$MAX_REPORTS"} $DRY_RUN
