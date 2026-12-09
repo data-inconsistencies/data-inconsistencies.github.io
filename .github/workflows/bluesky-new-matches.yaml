@@ -1,0 +1,48 @@
+name: Post new ELO matches to Bluesky
+
+# When data/elo/matches.json changes on main, post one Bluesky post per new benchmark report
+# (new match ids grouped by source URL; ClickBench snapshot matches are skipped). Logic in
+# scripts/post-bluesky.mjs and scripts/lib/bluesky.mjs.
+# Setup: repo secrets BLUESKY_HANDLE (e.g. name.bsky.social) and BLUESKY_APP_PASSWORD (a Bluesky
+# app password, Settings > Privacy and security > App passwords). Without them the job prints the
+# posts and skips. Run it by hand (Actions > Run workflow) with dry_run to preview.
+
+on:
+  push:
+    branches: [main]
+    paths: [data/elo/matches.json]
+  workflow_dispatch:
+    inputs:
+      base:
+        description: Compare against this commit (default HEAD~1)
+        required: false
+      dry_run:
+        description: Print the posts instead of sending them
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bluesky-new-matches
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # the push's `before` commit may be several commits back
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Post new matches
+        env:
+          BLUESKY_HANDLE: ${{ secrets.BLUESKY_HANDLE }}
+          BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
+          BASE: ${{ github.event_name == 'push' && github.event.before || inputs.base }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && '--dry-run' || '' }}
+        run: node scripts/post-bluesky.mjs ${BASE:+--base "$BASE"} $DRY_RUN
