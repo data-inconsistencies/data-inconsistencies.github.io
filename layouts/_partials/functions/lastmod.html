@@ -1,0 +1,7 @@
+{{- /* A page's lastmod for sitemap.xml and JSON-LD. /rankings/ changes whenever its data does, which its own
+       front matter can't track, so it uses `updated` from data/elo/snapshot.json (`npm run snapshot`). */ -}}
+{{- $t := .Lastmod -}}
+{{- if eq .Type "rankings" -}}
+  {{- with hugo.Data.elo.snapshot -}}{{- with .updated -}}{{- $t = time . -}}{{- end -}}{{- end -}}
+{{- end -}}
+{{- return $t -}}

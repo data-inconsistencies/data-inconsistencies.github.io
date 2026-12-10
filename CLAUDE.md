@@ -14,6 +14,9 @@ Hugo Blox (Tailwind v4, `github.com/HugoBlox/kit/modules/blox`) landing site, de
 - SEO: `layouts/_partials/blox/preact-wrapper.html` overrides the theme's (blox v0.12.0) to print a hidden text copy of
   each Preact block (hero H1 etc.) for crawlers; `hooks/body-end/seo-fallback.html` removes it after render. Re-copy
   the theme file when bumping blox. Tag/category pages are `private` (noindex, out of sitemap) via the cascade in hugo.yaml.
+  /rankings/ lastmod (sitemap.xml, JSON-LD `dateModified`) is `updated` in the snapshot — the newest commit touching its
+  data, page or `elo.mjs` — via `layouts/_partials/functions/lastmod.html`; `layouts/sitemap.xml` and
+  `layouts/_partials/jsonld/webpage.html` are theme copies that call it (re-copy them too when bumping blox).
 - Preview: `hugo server`
 
 ## ELO rankings
@@ -44,7 +47,7 @@ Hugo Blox (Tailwind v4, `github.com/HugoBlox/kit/modules/blox`) landing site, de
   `BLUESKY_APP_PASSWORD`; without them it only prints. More than 5 new reports in one push is not posted (`--max-reports`);
   post such a batch by hand with the workflow's `max_reports` input.
 - Benchmark descriptions under the workload buttons: `data/elo/workloads.json` (a test fails if a workload has none).
-- Product links: `data/elo/engines.json` (url, one-line `description`, `bestFor` use case and `playground` per engine; a test fails if an ELO engine or field is missing). `playground` (`Engines` | `Table formats`, list in `PLAYGROUNDS` in `elo.mjs`) puts the engine in a separate league; set it when adding an engine. Shown as the "What it is" / "Best for" leaderboard columns.
+- Product links: `data/elo/engines.json` (url, one-line `description`, `bestFor` use case and `playground` per engine; a test fails if an ELO engine or field is missing). `playground` (`Engines` | `Table formats`, list in `PLAYGROUNDS` in `elo.mjs`) puts the engine in a separate league; set it when adding an engine. `kind` (one of `data/elo/kinds.json`) files it under "Rankings by type" (OLAP database, data warehouse, SQL query engine, dataframe library, …). Shown as the "What it is" / "Best for" leaderboard columns.
   Engine names on /rankings/ link there and send GA4 event `engine_click`
   (engine, link_url, link_location, workload_filter). GA is `G-GV8QDDVB6Q` in params.yaml and only
   loads in production builds, not `hugo server`.

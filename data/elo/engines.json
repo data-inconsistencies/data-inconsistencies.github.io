@@ -3,252 +3,294 @@
     "url": "https://aws.amazon.com/rds/aurora/",
     "description": "AWS's managed relational database, compatible with MySQL and PostgreSQL.",
     "bestFor": "Transactional apps on AWS with light analytics",
+    "kind": "Transactional database",
     "playground": "Engines"
   },
   "Amazon EMR": {
     "url": "https://aws.amazon.com/emr/",
     "description": "AWS managed service for running Apache Spark and other open-source big-data engines.",
     "bestFor": "Running Spark jobs on AWS without managing the cluster software",
+    "kind": "SQL query engine",
     "playground": "Engines"
   },
   "Amazon Redshift": {
     "url": "https://aws.amazon.com/redshift/",
     "description": "AWS's managed columnar cloud data warehouse, provisioned or serverless.",
     "bestFor": "SQL warehousing and BI for teams already on AWS",
+    "kind": "Data warehouse",
     "playground": "Engines"
   },
   "Apache DataFusion Comet": {
     "url": "https://datafusion.apache.org/comet/",
     "description": "Open-source Spark plugin that runs Spark SQL on native DataFusion operators.",
     "bestFor": "Faster open-source Spark you tune yourself",
+    "kind": "SQL query engine",
     "playground": "Engines"
   },
   "Apache Gluten": {
     "url": "https://gluten.apache.org/",
     "description": "Spark plugin that offloads Spark SQL to native engines such as Velox and ClickHouse.",
     "bestFor": "Speeding up existing Spark SQL jobs on a native backend",
+    "kind": "SQL query engine",
     "playground": "Engines"
   },
   "Apache Doris": {
     "url": "https://doris.apache.org/",
     "description": "Open-source MPP analytical database with real-time ingestion and MySQL-compatible SQL.",
     "bestFor": "Real-time dashboards and reports with many concurrent users",
+    "kind": "OLAP database",
     "playground": "Engines"
   },
   "Apache Druid": {
     "url": "https://druid.apache.org/",
     "description": "Open-source real-time analytics database with streaming ingestion and pre-aggregation.",
     "bestFor": "Sub-second slice-and-dice dashboards on streaming event data",
+    "kind": "OLAP database",
     "playground": "Engines"
   },
   "Apache Hudi": {
     "url": "https://hudi.apache.org/",
     "description": "Open lakehouse table format with record-level upserts, deletes and incremental pulls.",
     "bestFor": "Streaming upserts and CDC into a data lake",
+    "kind": "Table format",
     "playground": "Table formats"
   },
   "Apache Iceberg": {
     "url": "https://iceberg.apache.org/",
     "description": "Open table format for huge analytic tables, with schema evolution, hidden partitioning and time travel.",
     "bestFor": "Shared tables read and written by many engines (Spark, Trino, Flink, warehouses)",
+    "kind": "Table format",
     "playground": "Table formats"
   },
   "Apache Spark": {
     "url": "https://spark.apache.org/",
     "description": "Open-source distributed engine for batch SQL, streaming and machine learning.",
     "bestFor": "Large-scale ETL and batch processing across a cluster",
+    "kind": "SQL query engine",
     "playground": "Engines"
   },
   "CedarDB": {
     "url": "https://cedardb.com/",
     "description": "PostgreSQL-compatible database for transactions and analytics, built on the Umbra research system.",
     "bestFor": "Running analytics directly on live PostgreSQL-style data",
+    "kind": "OLAP database",
     "playground": "Engines"
   },
   "ClickHouse": {
     "url": "https://clickhouse.com/",
     "description": "Open-source column-oriented OLAP database built for very fast scans and aggregations.",
     "bestFor": "Real-time analytics on huge event and log tables",
+    "kind": "OLAP database",
     "playground": "Engines"
   },
   "Dask": {
     "url": "https://dask.org/",
     "description": "Python library that scales pandas, NumPy and custom code across cores or a cluster.",
     "bestFor": "Scaling existing Python data workflows beyond one machine",
+    "kind": "Dataframe library",
     "playground": "Engines"
   },
   "DataFusion": {
     "url": "https://datafusion.apache.org/",
     "description": "Extensible query engine in Rust built on Apache Arrow, used as a library.",
     "bestFor": "Embedding a fast SQL engine in your own data product",
+    "kind": "SQL query engine",
     "playground": "Engines"
   },
   "Databricks": {
     "url": "https://www.databricks.com/",
     "description": "Managed lakehouse platform built on Spark, Delta Lake and the Photon engine.",
     "bestFor": "Unified data engineering, SQL and ML on a lakehouse",
+    "kind": "Data warehouse",
     "playground": "Engines"
   },
   "Delta Lake": {
     "url": "https://delta.io/",
     "description": "Open table format that adds ACID transactions and time travel to Parquet data lakes.",
     "bestFor": "Reliable, versioned tables on object storage",
+    "kind": "Table format",
     "playground": "Table formats"
   },
   "DuckDB": {
     "url": "https://duckdb.org/",
     "description": "In-process analytical SQL database; no server, runs inside your app or notebook.",
     "bestFor": "Fast local analytics on files (Parquet, CSV) on one machine",
+    "kind": "OLAP database",
     "playground": "Engines"
   },
   "Exasol": {
     "url": "https://www.exasol.com/",
     "description": "In-memory, massively parallel columnar analytics database.",
     "bestFor": "Fast BI and reporting queries at high concurrency",
+    "kind": "OLAP database",
     "playground": "Engines"
   },
   "Google BigQuery": {
     "url": "https://cloud.google.com/bigquery",
     "description": "Google Cloud's serverless, pay-per-query data warehouse.",
     "bestFor": "Ad-hoc SQL on very large data with no infrastructure to run",
+    "kind": "Data warehouse",
     "playground": "Engines"
   },
   "HEAVY.AI": {
     "url": "https://docs.nvidia.com/heavyai/overview",
     "description": "GPU-accelerated columnar SQL database (formerly OmniSci and MapD) that also runs on CPUs.",
     "bestFor": "Interactive geospatial and time-series analytics on GPUs",
+    "kind": "OLAP database",
     "playground": "Engines"
   },
   "Kinetica": {
     "url": "https://www.kinetica.com/",
     "description": "GPU-accelerated analytical database with strong geospatial and time-series support.",
     "bestFor": "Real-time geospatial and sensor analytics",
+    "kind": "OLAP database",
     "playground": "Engines"
   },
   "LakeSail": {
     "url": "https://lakesail.com/",
     "description": "Makers of Sail, a Rust engine on DataFusion that is a drop-in replacement for Spark.",
     "bestFor": "Running existing Spark SQL and DataFrame code without the JVM",
+    "kind": "SQL query engine",
     "playground": "Engines"
   },
   "Microsoft Fabric": {
     "url": "https://www.microsoft.com/en-us/microsoft-fabric",
     "description": "Microsoft SaaS analytics platform with a SQL warehouse over OneLake Delta tables.",
     "bestFor": "Microsoft-centric teams unifying warehousing, lakehouse and Power BI",
+    "kind": "Data warehouse",
     "playground": "Engines"
   },
   "Modin": {
     "url": "https://github.com/modin-project/modin",
     "description": "Drop-in replacement for pandas that parallelizes operations across all cores.",
     "bestFor": "Speeding up pandas code without rewriting it",
+    "kind": "Dataframe library",
     "playground": "Engines"
   },
   "MonetDB": {
     "url": "https://www.monetdb.org/",
     "description": "Open-source column-store database that pioneered vectorized, in-memory query execution.",
     "bestFor": "In-memory analytics and research on a single server",
+    "kind": "OLAP database",
     "playground": "Engines"
   },
   "MySQL HeatWave": {
     "url": "https://www.oracle.com/mysql/",
     "description": "Oracle's managed MySQL service with an in-memory, massively parallel query accelerator.",
     "bestFor": "Analytics on live MySQL data without a separate warehouse",
+    "kind": "OLAP database",
     "playground": "Engines"
   },
   "Onehouse Quanton": {
     "url": "https://www.onehouse.ai/product/quanton",
     "description": "Onehouse's commercial native engine for Spark, built on a Velox fork, with its own optimizer rules.",
     "bestFor": "Speeding up existing Spark jobs without rewriting them",
+    "kind": "SQL query engine",
     "playground": "Engines"
   },
   "Pandas": {
     "url": "https://pandas.pydata.org/",
     "description": "The standard Python DataFrame library for data manipulation and analysis.",
     "bestFor": "Exploratory analysis of data that fits in memory",
+    "kind": "Dataframe library",
     "playground": "Engines"
   },
   "Polars": {
     "url": "https://pola.rs/",
     "description": "Fast multi-threaded DataFrame library in Rust with a lazy query optimizer.",
     "bestFor": "High-performance DataFrame work on a single machine",
+    "kind": "Dataframe library",
     "playground": "Engines"
   },
   "PostgreSQL": {
     "url": "https://www.postgresql.org/",
     "description": "Open-source row-oriented relational database with a large extension ecosystem.",
     "bestFor": "Transactional apps that also need moderate SQL analytics",
+    "kind": "Transactional database",
     "playground": "Engines"
   },
   "Power BI Datamart": {
     "url": "https://www.microsoft.com/en-us/power-platform/products/power-bi",
     "description": "Self-service managed SQL database inside Microsoft Power BI.",
     "bestFor": "Business users building BI datasets without IT",
+    "kind": "Data warehouse",
     "playground": "Engines"
   },
   "Redis": {
     "url": "https://redis.io/",
     "description": "In-memory key-value data store; Redis Search adds secondary indexes and SQL access through an ADBC driver.",
     "bestFor": "Low-latency caching and lookups, with light analytics over in-memory data",
+    "kind": "Transactional database",
     "playground": "Engines"
   },
   "Rockset": {
     "url": "https://rockset.com/",
     "description": "Real-time search and analytics database with converged indexing (acquired by OpenAI in 2024).",
     "bestFor": "Low-latency queries on fresh semi-structured data",
+    "kind": "OLAP database",
     "playground": "Engines"
   },
   "SQLite": {
     "url": "https://www.sqlite.org/",
     "description": "Embedded row-oriented SQL database stored in a single file; no server.",
     "bestFor": "Local application storage with light SQL analytics",
+    "kind": "Transactional database",
     "playground": "Engines"
   },
   "SingleStore": {
     "url": "https://www.singlestore.com/",
     "description": "Distributed SQL database combining rowstore transactions with columnstore analytics.",
     "bestFor": "Mixed transactional and analytical (HTAP) workloads",
+    "kind": "OLAP database",
     "playground": "Engines"
   },
   "Snowflake": {
     "url": "https://www.snowflake.com/",
     "description": "Managed cloud data warehouse with separate storage and elastic compute.",
     "bestFor": "Enterprise warehousing with easy scaling and data sharing",
+    "kind": "Data warehouse",
     "playground": "Engines"
   },
   "StarRocks": {
     "url": "https://www.starrocks.io/",
     "description": "Open-source MPP OLAP database with a vectorized engine and lakehouse queries.",
     "bestFor": "Fast multi-table joins for dashboards and lakehouse analytics",
+    "kind": "OLAP database",
     "playground": "Engines"
   },
   "Tableau Hyper": {
     "url": "https://tableau.github.io/hyper-db/",
     "description": "Tableau's in-memory SQL engine, also usable standalone via the Hyper API.",
     "bestFor": "Fast extracts and analytics feeding Tableau",
+    "kind": "OLAP database",
     "playground": "Engines"
   },
   "Trino": {
     "url": "https://trino.io/",
     "description": "Open-source distributed SQL engine that queries data where it lives.",
     "bestFor": "Federated interactive SQL across lakes and databases",
+    "kind": "SQL query engine",
     "playground": "Engines"
   },
   "esProc": {
     "url": "https://www.esproc.com/",
     "description": "Data computing engine using its own SPL language instead of SQL.",
     "bestFor": "Complex multi-step computations that are awkward in SQL",
+    "kind": "SQL query engine",
     "playground": "Engines"
   },
   "Lakeserve": {
     "url": "https://contrastdb.com/lakeserve",
     "description": "Open-source (Apache-2.0) query engine in Rust that serves Iceberg tables as a database; Spark Connect compatible.",
     "bestFor": "Fast SQL over Iceberg tables in object storage",
+    "kind": "SQL query engine",
     "playground": "Engines"
   },
   "Wvlet": {
     "url": "https://wvlet.org/",
     "description": "Query language that compiles to SQL, with its own JVM query engine for Parquet files.",
     "bestFor": "Writing composable queries over local Parquet data",
+    "kind": "SQL query engine",
     "playground": "Engines"
   }
 }

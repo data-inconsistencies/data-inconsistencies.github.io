@@ -79,6 +79,14 @@
   .elo .workload li { background: var(--accent-soft); color: var(--accent); border-radius: 4px; padding: 2px 8px; font-size: .8rem; font-weight: 600; margin: 0; }
   .elo .workload li.label { background: none; color: var(--muted); padding: 0; font-weight: 400; }
   .elo .workload a { color: var(--accent); text-decoration: underline; }
+  .elo .kinds { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+  .elo .kind { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 12px 16px; }
+  .elo .kind h3 { font-size: 1rem; font-weight: 700; margin: 0 0 .3rem; }
+  .elo .kind p { color: var(--muted); font-size: .85rem; line-height: 1.5; margin: 0 0 .5rem; }
+  .elo .kind ol { margin: 0; padding-left: 1.4rem; font-size: .92rem; }
+  .elo .kind li { margin: .15rem 0; }
+  .elo .kind li .num { font-variant-numeric: tabular-nums; margin-left: .4rem; }
+  .elo .kind li small { color: var(--muted); margin-left: .3rem; }
   .elo .note { color: var(--muted); font-size: .9rem; line-height: 1.6; }
   .elo .note a, .elo .lede a { color: var(--accent); text-decoration: underline; }
   .elo .explain { background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--accent);
@@ -111,7 +119,7 @@
         400 points ahead, about 91%.</li>
     </ul>
     <p>
-      <b>How we use it:</b> the players are analytics engines and each public benchmark report is a game.
+      <b>How we use it:</b> the players are analytics (OLAP) engines and each public benchmark report is a game.
       The report's finishing order (fastest first) decides who beat whom; a report that compares six engines
       counts as every pair of them playing at once. Reports are applied oldest first, so a rating reflects
       every benchmark an engine has appeared in, not just the latest one. Products of different kinds
@@ -187,6 +195,36 @@
     </table>
   </div>
 
+  {{/* Same ratings split by engine type (data/elo/kinds.json, `kind` in engines.json), so searches for
+       "data warehouse" or "dataframe library" rankings find this page. Printed from the snapshot; redrawn by renderKinds(). */}}
+  <h2 id="by-type">Rankings by type</h2>
+  <p class="lede" id="elo-kinds-note">The leaderboard above, split into OLAP databases, cloud data warehouses, SQL query engines and
+    dataframe libraries. Each list is ranked within its type; the number in brackets is the overall place.</p>
+  <div class="kinds" id="elo-kinds">
+  {{- with $snap }}
+    {{- $board := .board }}
+    {{- range hugo.Data.elo.kinds }}
+      {{- $kind := . }}
+      {{- $items := slice }}
+      {{- range $i, $r := $board }}
+        {{- if eq (index hugo.Data.elo.engines $r.engine).kind $kind.kind }}{{ $items = $items | append (dict "r" $r "place" (add $i 1)) }}{{ end }}
+      {{- end }}
+      {{- with $items }}
+    <section class="kind">
+      <h3>ELO ranking of {{ $kind.heading }}</h3>
+      <p>{{ $kind.description }}</p>
+      <ol>
+        {{- range . }}
+        {{- $e := .r.engine }}{{ $info := index hugo.Data.elo.engines $e }}
+        <li>{{ with $info.url }}<a class="engine-link" href="{{ . }}" target="_blank" rel="noopener" data-engine="{{ $e }}" data-where="by-type">{{ $e }}</a>{{ else }}{{ $e }}{{ end }}<span class="num">{{ .r.rating }}</span><small>(#{{ .place }})</small></li>
+        {{- end }}
+      </ol>
+    </section>
+      {{- end }}
+    {{- end }}
+  {{- end }}
+  </div>
+
   <h2>Rating history <span class="flat" style="font-weight:400;font-size:.9rem" id="elo-chart-note">(top 6)</span></h2>
   <div class="chart">
     <div id="elo-chart"></div><div class="legend" id="elo-legend"></div>
@@ -256,12 +294,14 @@
 <script type="application/json" id="clickbench-data">{{ hugo.Data.elo.clickbench | jsonify | safeJS }}</script>
 <script type="application/json" id="workloads-data">{{ hugo.Data.elo.workloads | jsonify | safeJS }}</script>
 <script type="application/json" id="engines-data">{{ hugo.Data.elo.engines | jsonify | safeJS }}</script>
+<script type="application/json" id="kinds-data">{{ hugo.Data.elo.kinds | jsonify | safeJS }}</script>
 <script type="application/json" id="aliases-data">{{ hugo.Data.elo.aliases | jsonify | safeJS }}</script>
 <script type="module">
   import { computeRatings, leaderboard, workloads, expected, sourceNote, PLAYGROUNDS } from "{{ $elo.RelPermalink }}";
   const data = JSON.parse(document.getElementById("elo-data").textContent);
   const workloadInfo = JSON.parse(document.getElementById("workloads-data").textContent);
   const engineInfo = JSON.parse(document.getElementById("engines-data").textContent);
+  const kinds = JSON.parse(document.getElementById("kinds-data").textContent);
   // Separate leagues: engines are only rated against engines in the same playground.
   const playgroundOf = Object.fromEntries(Object.entries(engineInfo).map(([e, v]) => [e, v.playground]));
   const $ = (id) => document.getElementById(id);
@@ -402,8 +442,19 @@
       ${m.evidence ? `<details><summary>How we read this report</summary><p>${esc(m.evidence)}</p></details>` : ""}
     </article>`).join("");
 
+    renderKinds(board);
     lastBoard = board; lastHistory = history;
     renderChart();
+  }
+
+  // Current leaderboard split by engine type; types with no engine in this view are left out.
+  function renderKinds(board) {
+    $("elo-kinds").innerHTML = kinds.map((k) => {
+      const rows = board.map((r, i) => ({ r, place: i + 1 })).filter(({ r }) => engineInfo[r.engine]?.kind === k.kind);
+      if (!rows.length) return "";
+      return `<section class="kind"><h3>ELO ranking of ${esc(k.heading)}</h3><p>${esc(k.description)}</p>
+        <ol>${rows.map(({ r, place }) => `<li>${engineLink(r.engine, "by-type")}<span class="num">${r.rating.toFixed(0)}</span><small>(#${place})</small></li>`).join("")}</ol></section>`;
+    }).join("");
   }
 
   const shownInChart = () => (picked ? lastBoard.filter((r) => picked.has(r.engine)) : lastBoard.slice(0, TOP_N));
