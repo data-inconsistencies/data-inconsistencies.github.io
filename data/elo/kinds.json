@@ -2,12 +2,12 @@
   {
     "kind": "OLAP database",
     "heading": "OLAP databases",
-    "description": "Columnar analytical databases built for fast scans, joins and aggregations over large tables, run as a server or embedded in an app."
+    "description": "Columnar analytical databases built for fast scans, joins and aggregations over large tables. Most can run on your own servers or inside an app, and many are also sold as a managed cloud service, such as ClickHouse Cloud, MotherDuck (DuckDB), CelerData (StarRocks) and VeloDB (Apache Doris)."
   },
   {
     "kind": "Data warehouse",
     "heading": "cloud data warehouses",
-    "description": "Managed services that store your data and run SQL analytics on it, priced by storage and compute."
+    "description": "Cloud-only managed services that store your data and run SQL analytics on it, priced by storage and compute. You can't run them on your own servers."
   },
   {
     "kind": "SQL query engine",
