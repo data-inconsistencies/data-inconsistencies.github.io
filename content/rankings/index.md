@@ -1,6 +1,6 @@
 ---
-title: OLAP Database, Data Warehouse & Query Engine ELO Rankings
-summary: Which OLAP database, data warehouse, SQL query engine or dataframe library is fastest? ELO rankings of ClickHouse, DuckDB, Snowflake, BigQuery, Spark, Trino, Polars and more, built from every public benchmark - TPC-H, TPC-DS, SSB, ClickBench.
+title: "Analytics Engine ELO Rankings: OLAP Databases, Data Warehouses & Query Engines"
+summary: Which analytics engine is fastest? ELO rankings of OLAP databases, data warehouses, SQL query engines and dataframe libraries (ClickHouse, DuckDB, Snowflake, BigQuery, Spark, Trino, Polars and more), built from every public benchmark - TPC-H, TPC-DS, SSB, ClickBench.
 type: rankings
 layout: single
 commentable: true
