@@ -30,3 +30,15 @@ test('every engine has a playground from the ELO engine list', async () => {
     assert.ok(PLAYGROUNDS.includes(playground), `${e}: playground "${playground}" not in ${PLAYGROUNDS.join(', ')}`);
   }
 });
+
+test('every engine has a kind listed in data/elo/kinds.json, and every kind has engines', () => {
+  const kinds = read('../data/elo/kinds.json');
+  for (const k of kinds) assert.ok(k.kind && k.heading?.trim() && k.description?.trim(), `incomplete kind ${JSON.stringify(k)}`);
+  const names = kinds.map((k) => k.kind);
+  const used = new Set();
+  for (const [e, { kind }] of Object.entries(read('../data/elo/engines.json'))) {
+    assert.ok(names.includes(kind), `${e}: kind "${kind}" not in ${names.join(', ')}`);
+    used.add(kind);
+  }
+  for (const k of names) assert.ok(used.has(k), `kind "${k}" has no engines`);
+});

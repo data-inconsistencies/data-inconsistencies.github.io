@@ -1,0 +1,32 @@
+[
+  {
+    "kind": "OLAP database",
+    "heading": "OLAP databases",
+    "description": "Columnar analytical databases built for fast scans, joins and aggregations over large tables, run as a server or embedded in an app."
+  },
+  {
+    "kind": "Data warehouse",
+    "heading": "cloud data warehouses",
+    "description": "Managed services that store your data and run SQL analytics on it, priced by storage and compute."
+  },
+  {
+    "kind": "SQL query engine",
+    "heading": "SQL query engines",
+    "description": "Engines that run SQL (or another query language) over data stored elsewhere, such as Parquet files in a data lake, including Spark and its native accelerators."
+  },
+  {
+    "kind": "Dataframe library",
+    "heading": "dataframe libraries",
+    "description": "Python and Rust libraries that process tables in memory through a DataFrame API instead of a SQL server."
+  },
+  {
+    "kind": "Transactional database",
+    "heading": "transactional (OLTP) databases",
+    "description": "Row-oriented databases built for many small reads and writes, rated here only when a benchmark compares them with OLAP engines."
+  },
+  {
+    "kind": "Table format",
+    "heading": "lakehouse table formats",
+    "description": "Open table formats that add transactions and schema evolution to files in a data lake; rated in their own league."
+  }
+]

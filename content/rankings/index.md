@@ -1,6 +1,6 @@
 ---
-title: OLAP & Analytics Engine ELO Rankings
-summary: Which OLAP engine is fastest? An ELO leaderboard of OLAP databases and analytics engines (ClickHouse, DuckDB, StarRocks, Apache Spark, Trino, Snowflake and more) built from every public benchmark - TPC-H, TPC-DS, SSB, ClickBench.
+title: OLAP Database, Data Warehouse & Query Engine ELO Rankings
+summary: Which OLAP database, data warehouse, SQL query engine or dataframe library is fastest? ELO rankings of ClickHouse, DuckDB, Snowflake, BigQuery, Spark, Trino, Polars and more, built from every public benchmark - TPC-H, TPC-DS, SSB, ClickBench.
 type: rankings
 layout: single
 commentable: true
@@ -15,3 +15,4 @@ ratings update after each match, oldest first. Older reports count for less: a m
 **Analytics engine = OLAP engine.** We use the terms interchangeably: OLAP (online analytical processing)
 databases, data warehouses, SQL query engines and dataframe libraries that run large scans, joins and
 aggregations. Transactional (OLTP) databases appear only when a benchmark puts them against OLAP engines.
+See the [rankings by type](#by-type) for each kind on its own.
