@@ -1,4 +1,4 @@
-{{- /* Theme (blox v0.12.0) sitemap.xml with lastmod from functions/lastmod.html. Re-copy when bumping blox. */ -}}
+{{- /* Theme (blox v0.12.0) sitemap.xml with lastmod from functions/lastmod.html and the landscape added. Re-copy when bumping blox. */ -}}
 {{ printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
@@ -29,4 +29,8 @@
     {{- end -}}
   </url>
   {{- end -}}
+  {{- /* The landscape is published from its own repo, so Hugo does not know the page. */}}
+  <url>
+    <loc>{{ "landscape/" | absURL }}</loc>
+  </url>
 </urlset>

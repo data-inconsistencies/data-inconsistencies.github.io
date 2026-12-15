@@ -1,0 +1,34 @@
+{{- /* Theme (blox v0.12.0) jsonld/article.html, with three fixes: every author is listed by the name in
+  content/authors/<slug>/_index.md (the theme only reads data/authors/ and fell back to the slug), the publisher is
+  the site name, and its logo URL is set (the theme printed null). Re-copy when bumping blox. */ -}}
+{{- $page := .page -}}
+{{- $schema := cond (eq $page.Type "blog") "BlogPosting" "Article" -}}
+
+{{- $authors := slice -}}
+{{- range $page.Params.authors -}}
+  {{- $name := . -}}
+  {{- with site.GetPage (printf "/authors/%s" (urlize .)) }}{{ $name = .Title }}{{ end -}}
+  {{- $authors = $authors | append (dict "@type" "Person" "name" $name) -}}
+{{- end -}}
+
+{{- $publisher := dict "@type" "Organization" "name" site.Title "url" site.BaseURL -}}
+{{- with (partial "functions/get_logo" (dict "constraint" "fit" "size" 192)).resource -}}
+  {{- $publisher = merge $publisher (dict "logo" (dict "@type" "ImageObject" "url" .Permalink)) -}}
+{{- end -}}
+
+{{- $article := dict
+  "@context" "https://schema.org"
+  "@type" $schema
+  "mainEntityOfPage" (dict "@type" "WebPage" "@id" $page.Permalink)
+  "headline" $page.Title
+  "datePublished" ($page.PublishDate.Format "2006-01-02T15:04:05Z07:00")
+  "dateModified" ($page.Lastmod.Format "2006-01-02T15:04:05Z07:00")
+  "publisher" $publisher
+  "description" (.summary | plainify)
+-}}
+{{- with $authors }}{{ $article = merge $article (dict "author" .) }}{{ end -}}
+{{- with partial "functions/get_featured_image" $page }}{{ $article = merge $article (dict "image" (slice .Permalink)) }}{{ end -}}
+
+<script type="application/ld+json">
+{{ $article | jsonify (dict "indent" "  ") | safeJS }}
+</script>

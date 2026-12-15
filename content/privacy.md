@@ -1,5 +1,6 @@
 ---
 title: Privacy
+summary: 'How Data inconsistencies uses cookies, Google Analytics, Brevo and GitHub comments, and which third-party privacy policies apply.'
 date: 2024-10-10
 share: false
 ---
