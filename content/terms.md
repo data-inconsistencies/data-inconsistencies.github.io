@@ -1,5 +1,6 @@
 ---
 title: Terms of Service
+summary: 'Terms for using the Data inconsistencies site, including its cookies and embedded third-party content.'
 date: 2024-10-10
 share: false
 ---

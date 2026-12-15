@@ -17,6 +17,9 @@ Hugo Blox (Tailwind v4, `github.com/HugoBlox/kit/modules/blox`) landing site, de
   /rankings/ lastmod (sitemap.xml, JSON-LD `dateModified`) is `updated` in the snapshot — the newest commit touching its
   data, page or `elo.mjs` — via `layouts/_partials/functions/lastmod.html`; `layouts/sitemap.xml` and
   `layouts/_partials/jsonld/webpage.html` are theme copies that call it (re-copy them too when bumping blox).
+  `layouts/_partials/jsonld/article.html` overrides the theme's so blog posts list all authors by the names in
+  `content/authors/`. `layouts/sitemap.xml` also adds /landscape/ (published from its own repo). Share image for pages without
+  a featured one: `assets/media/sharing.png` (1200x630). `seo.title` in front matter = shorter search title, H1 unchanged.
 - Preview: `hugo server`
 
 ## ELO rankings
