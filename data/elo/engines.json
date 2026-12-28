@@ -292,5 +292,19 @@
     "bestFor": "Writing composable queries over local Parquet data",
     "kind": "SQL query engine",
     "playground": "Engines"
+  },
+  "Iceblood": {
+    "url": "https://iceblood.org/",
+    "description": "SQL engine for Apache Iceberg tables with DuckDB's SQL dialect, written in the Blood language.",
+    "bestFor": "Querying and maintaining Iceberg tables in object storage from one binary",
+    "kind": "SQL query engine",
+    "playground": "Engines"
+  },
+  "Quixote": {
+    "url": "https://quixote.sh/",
+    "description": "C++20 query engine for Arrow data and Parquet files, with SQL, Python, ADBC and C++ APIs; alpha.",
+    "bestFor": "Fast local queries on Parquet files within a small memory budget",
+    "kind": "SQL query engine",
+    "playground": "Engines"
   }
 }
