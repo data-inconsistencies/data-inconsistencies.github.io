@@ -1304,7 +1304,7 @@
     ],
     "vendor": "Quixote",
     "comment": "Run by the Quixote project, which is rechecking the other engines' times. DuckDB left out: its times were withdrawn on December 22 because the test script slowed it down. ClickHouse is chDB over Parquet. Only Quixote was told the primary keys; Polars runs hand-written plans.",
-    "evidence": "\"TPC-H SF 100 at a glance (64 cores)\", EPYC 7763, warm, total of 22 queries: Quixote 0.5.0 SQL 13.01 s (hand-written plans 10.71 s), Polars 2.2.0 plans 15.92 s, DataFusion 55.0 52.11 s, chDB 4.5.1 54.04 s. The 64-core server is the page's main comparison; the M5 Max and the Ryzen mini-PC give the same order."
+    "evidence": "\"TPC-H SF 100 at a glance (64 cores)\", EPYC 7763, warm, total of 22 queries: Quixote 0.5.0 SQL 13.01 s (hand-written plans 10.71 s), Polars 2.2.0 plans 15.92 s, DataFusion 55.0 52.11 s, chDB 4.5.1 54.04 s. The 64-core server is the page's main comparison; the M5 Max and the Ryzen mini-PC give the same order. The page has no date; commit 97f0be3e in kenn-io/quixote published these times on 2026-12-16."
   },
   {
     "id": 106,
