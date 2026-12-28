@@ -1,5 +1,7 @@
 # Finding new ELO matches (monthly, by hand)
 
+To add a single report you already have, start with [CONTRIBUTING.md](../../CONTRIBUTING.md).
+
 A GitHub issue labelled `elo-reminder` is opened on the 1st of each month and assigned to the
 committers (`.github/workflows/monthly-reminder.yaml`). Use this runbook to answer it.
 
@@ -49,18 +51,59 @@ What it should do, and what to check it did:
      Keep runs BenchBox marks defective, unofficial or unvalidated, and say so in `comment`, as well as
      when the machines differ. Read every page, sorted by the Result ID column: sorted by date, paging
      repeats some runs and hides others.
-3. Skip reports with no clear overall order. When results are only in images, use the raw data if
+3. Decide the order with "How to rank a report" below. Skip reports with no clear overall order. When results are only in images, use the raw data if
    the authors publish it, or skip.
 4. Run the candidates through `mergeCandidates(existing, candidates, { aliases })` from
    `scripts/lib/candidates.mjs`, append the `added` entries and remove the
    `superseded` ids. Never hand-edit ids.
 5. `npm test`, then open a PR listing each match and any judgement calls.
 
+## How to rank a report
+
+These rules decide the cases where two people could read the same report differently. Some matches added
+before December 2026 don't follow them; follow the rules, not those matches.
+
+1. **Metric.** Use the report's own headline measure (total time, geometric mean, or whatever it
+   summarizes with). If it has none, use the total time over all queries. If another measure gives a
+   different order, say so in `comment`.
+2. **Cold or warm.** Use the one the report leads with: its headline, or the column its main table is
+   sorted by. If it treats both equally, use warm. If the other gives a different order, say so in
+   `comment` or `evidence`.
+3. **One configuration per engine.** Use the one in the report's main comparison; if that is unclear,
+   the default settings. Prefer a released version over a development build. If only a development build
+   was tested, use it and name the build in `evidence`.
+4. **SQL and hand-written plans.** If an engine was run both ways, rank its SQL result. A result from
+   queries written in the engine's public API (such as Polars LazyFrames) counts when there is no SQL
+   result; say so in `comment`. Leave out an engine whose plans were built only for the benchmark and
+   can't be used for other queries.
+5. **Queries that failed.** Leave out an engine that finished less than 90% of the benchmark's queries.
+   If every remaining engine finished at least 90%, rank them on the queries they all finished, and give
+   the number in `comment`. A list of separate runs (rule 6) is stricter: use only complete runs.
+6. **Separate runs.** Combine runs into one match only when they share the benchmark, scale, data, test
+   program, machine size and run date. Never combine different reports. If an engine ran more than once
+   that day and the order depends on which run you pick, skip the match. A report that itself combines
+   runs from several days can be used as published; say so in `comment`.
+7. **Several scales.** Add the largest scale. Add a smaller one as its own match only when its order
+   differs or it has an engine the larger one lacks (`mergeCandidates` drops the rest). Set `scale` on each.
+8. **Ties.** Record a tie only when the report calls the engines equal, their results are the same as
+   printed, or the gap is within the noise the report states. A small gap is not a tie, and neither is a
+   different order by another measure: mention those in `comment`.
+9. **Withdrawn or provisional results.** Leave out results the publisher has withdrawn, and don't fill the
+   gap with numbers from another run. Results the publisher is still rechecking can be used if `comment`
+   says so. When the page is republished with new results, add that as a new match with the new date.
+10. **Date.** Use the publication date. If the page has none, use the date of the commit that added the
+    results, then the release date of the newest version tested, and say which in `evidence`.
+11. **New engines.** Add an engine when people outside the project can get it and run their own queries on
+    it, and it has a public page to link to. Alpha versions are fine. Don't add forks, experimental
+    branches, or a product that runs another ranked engine unchanged (DuckLake counts as DuckDB).
+
+When you leave out an engine that the report tested, name it and give the reason in `comment`, above all
+if it finished first. If these rules don't settle a case, choose, and list it as a judgement call in the PR.
+
 ## Before merging (either option)
 
 - Open every source and confirm the date, workload and finishing order.
-- One configuration per product: if a report tests several sizes, use the one the report treats as
-  its main comparison, and say which in `evidence`.
+- Check the order against "How to rank a report", and that `evidence` names the configuration used.
 - New spelling of an engine name? Add it to `data/elo/aliases.json` instead of creating a new player.
 - New engine? Add its product URL, `description`, `bestFor` and `kind` to `data/elo/engines.json` (a test fails otherwise) and, if it is
   on ClickBench, its systems to `data/elo/clickbench-map.json`.

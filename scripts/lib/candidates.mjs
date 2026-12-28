@@ -145,6 +145,16 @@ For each report:
 7. scale = the data scale (e.g. "SF 10") when the entry is one scale of such a list of runs, otherwise
    an empty string.
 
+Rules for the order:
+- Cold or warm: use the one the report leads with; if it treats both equally, warm.
+- One configuration per engine: the report's main one, else the defaults; a release over a development build.
+- If an engine ran both SQL and hand-written plans, use SQL. Leave out engines whose plans only work for the benchmark.
+- Leave out engines that finished under 90% of the queries; rank the rest on the queries they all finished.
+  From a list of separate runs, use only complete runs.
+- A tie needs the report to call the engines equal, identical results, or a gap within its stated noise.
+- Leave out withdrawn results. Results still being rechecked count, with a comment.
+- Name any tested engine you left out, and why, in comment.
+
 Skip a report if you cannot determine a clear order or if it is not public. These reports are already
 recorded (date, benchmark, URL). Skip them, unless the page has since been republished with new results
 on a later date: then return it again with the new publication date and the new order.
