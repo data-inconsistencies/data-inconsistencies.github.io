@@ -1303,7 +1303,7 @@
       "ClickHouse"
     ],
     "vendor": "Quixote",
-    "comment": "Run by the Quixote project. ClickHouse is chDB over Parquet. Only Quixote was told the primary keys; Polars runs hand-written plans. DuckDB left out: Quixote withdrew its times on December 22 because the test script slowed DuckDB down.",
+    "comment": "Run by the Quixote project, which is rechecking the other engines' times. DuckDB left out: its times were withdrawn on December 22 because the test script slowed it down. ClickHouse is chDB over Parquet. Only Quixote was told the primary keys; Polars runs hand-written plans.",
     "evidence": "\"TPC-H SF 100 at a glance (64 cores)\", EPYC 7763, warm, total of 22 queries: Quixote 0.5.0 SQL 13.01 s (hand-written plans 10.71 s), Polars 2.2.0 plans 15.92 s, DataFusion 55.0 52.11 s, chDB 4.5.1 54.04 s. The 64-core server is the page's main comparison; the M5 Max and the Ryzen mini-PC give the same order."
   },
   {
@@ -1317,7 +1317,7 @@
       "Polars",
       "DuckDB"
     ],
-    "comment": "Run by the Metal Arrow project on an Apple M4 Max. Metal Arrow, a GPU library for Arrow data, is left out: it ran plans written by hand for each query. Only Quixote was told the primary keys; Polars runs hand-written plans.",
+    "comment": "Run by the Metal Arrow project on an Apple M4 Max. Metal Arrow, a GPU library for Arrow data, finished last and is left out: its plans were written only for this benchmark. Only Quixote was told the primary keys; Polars runs hand-written plans.",
     "evidence": "Main table, SF10, sum of 22 query medians: Quixote 0.5.1 SQL 2.703 s (hand-written plans 2.320 s), Polars 2.2.0 LazyFrame 2.917 s, DuckDB 2.0.1 SQL 3.760 s. SF1 gives the same order. Other reports from that day repeat these engines and are left out."
   },
   {
@@ -1331,7 +1331,7 @@
       "Polars",
       "DuckDB"
     ],
-    "comment": "Run by the Metal Arrow project on an Apple M4 Max. Metal Arrow, a GPU library for Arrow data, is left out: it ran plans written by hand for each query. Quixote and Polars run hand-written plans, DuckDB runs SQL.",
+    "comment": "Run by the Metal Arrow project on an Apple M4 Max. Metal Arrow, a GPU library for Arrow data, finished first (13.2 s) but is left out: its plans were written only for this benchmark. Quixote and Polars run hand-written plans, DuckDB runs SQL.",
     "evidence": "Main table, SF100, sum of 22 query medians: Quixote 0.5.1 plans 31.954 s, Polars 2.2.0 plans 35.427 s, DuckDB 2.0.1 SQL 45.171 s. The rerun of 2026-12-26 is left out: other programs used 35% of the CPU during SF100 (same order: 64.87, 75.47, 90.38 s)."
   },
   {
@@ -1377,7 +1377,7 @@
       "DuckDB"
     ],
     "vendor": "Iceblood",
-    "comment": "Run by the Iceblood project: Iceberg tables in Cloudflare R2, cold, 16 ARM cores. Only engines reading Iceberg are ranked. On the plain Parquet files DuckDB takes 1,151 ms and would be second. Polars runs hand-written plans.",
+    "comment": "Run by the Iceblood project: Iceberg tables in Cloudflare R2, cold, 16 ARM cores. DataFusion is left out: it read the Parquet files directly, not Iceberg. DuckDB takes 1,151 ms that way and would be second. Polars runs hand-written plans.",
     "evidence": "Results table, Cold column, geometric mean per query: Iceblood 0.1.2 953 ms, Polars 2.2.0 1,796 ms, ClickHouse 26.12.7.8 1,944 ms, DuckDB 2.0.1 2,023 ms. DataFusion (1,369 ms) read Parquet files directly and is left out. Warm: Iceblood 78, ClickHouse 399, DuckDB 764, Polars 1,203 ms."
   },
   {
@@ -1393,7 +1393,7 @@
       "DuckDB"
     ],
     "vendor": "Iceblood",
-    "comment": "Run by the Iceblood project: Iceberg tables in Cloudflare R2, cold, 16 ARM cores, the 93 queries every engine runs. Only engines reading Iceberg are ranked. On the plain Parquet files DuckDB takes 1,162 ms and would be second.",
+    "comment": "Run by the Iceblood project: Iceberg tables in Cloudflare R2, cold, 16 ARM cores, the 93 queries every engine runs. DataFusion is left out: it read the Parquet files directly, not Iceberg. DuckDB takes 1,162 ms that way and would be second.",
     "evidence": "Results table, Cold column, geometric mean per query: Iceblood 0.1.2 752 ms, Polars 2.2.0 1,814 ms, ClickHouse 26.12.7.8 2,383 ms (fails 6 queries), DuckDB 2.0.1 2,436 ms. DataFusion (1,014 ms) read Parquet files directly and is left out. Warm: Iceblood 83, ClickHouse 614, Polars 995, DuckDB 1,114 ms."
   },
   {
@@ -1420,13 +1420,11 @@
       "Iceblood",
       "DuckDB",
       "Polars",
-      [
-        "ClickHouse",
-        "Apache Gluten"
-      ]
+      "ClickHouse",
+      "Apache Gluten"
     ],
-    "comment": "Independent. Iceberg tables in Microsoft OneLake, read cold by a small GitHub runner (4 vCPU, 16 GB), one run per engine. ClickHouse is chDB. Spark, Sail and Databend did not finish all 22 queries and are left out.",
-    "evidence": "Raw results in github.com/djouallah/lakehouse_benchmark, results/tpch, two runs dated 2026-12-27, SF100, sum of 22 queries: Iceblood 0.2.2 179 s, DuckDB 2.0.1 284 s, Polars 2.2.0 453 s, chDB 4.6.0 914 s, Spark with Gluten 970 s. The last two tie: Gluten has the lower geometric mean (31.5 vs 32.8 s)."
+    "comment": "Independent. Iceberg tables in Microsoft OneLake, read cold by a small GitHub runner (4 vCPU, 16 GB), one run per engine. ClickHouse is chDB; by geometric mean Gluten beats it. Spark, Sail and Databend did not finish all 22 queries and are left out.",
+    "evidence": "Raw results in github.com/djouallah/lakehouse_benchmark, results/tpch, two runs dated 2026-12-27, SF100, sum of 22 queries: Iceblood 0.2.2 179 s, DuckDB 2.0.1 284 s, Polars 2.2.0 453 s, chDB 4.6.0 914 s, Spark with Gluten 970 s. By geometric mean Gluten is ahead of chDB (31.5 vs 32.8 s)."
   },
   {
     "id": 114,
@@ -1443,7 +1441,7 @@
       "DataFusion"
     ],
     "vendor": "Iceblood",
-    "comment": "Run by the Iceblood project in Quixote's benchmark suite: local Parquet, warm, Apple M5 Pro. Polars runs hand-written plans, the others SQL. blood_sql, an early-stage engine, is left out.",
-    "evidence": "Warm runs table, total of 22 queries, default settings: Iceblood 6bc7bb15 7.85 s (11.97 s without its data cache), Quixote 0.5.1 SQL 18.25 s, Polars 2.2.0 23.39 s, DuckDB 2.0.1 27.88 s, Lakeserve 0.2.1 34.95 s, DataFusion 56.0.0 49.73 s. The SF10 report of the same day and laptop is left out as the smaller run."
+    "comment": "Run by the Iceblood project in Quixote's benchmark suite: local Parquet, warm, Apple M5 Pro. Polars runs hand-written plans, the others SQL. blood_sql (21.56 s, between Quixote and Polars) is left out: its build was modified to run on macOS, which its author doesn't support.",
+    "evidence": "Warm runs table, total of 22 queries, default settings: Iceblood 6bc7bb15 7.85 s (11.97 s without its data cache), Quixote SQL 18.25 s (development build aed2abd9, which reports 0.5.1), Polars 2.2.0 23.39 s, DuckDB 2.0.1 27.88 s, Lakeserve 0.2.1 34.95 s, DataFusion 56.0.0 49.73 s. The SF10 report of the same day and laptop is left out as the smaller run."
   }
 ]
