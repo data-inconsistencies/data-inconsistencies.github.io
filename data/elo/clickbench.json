@@ -1,127 +1,134 @@
 {
   "source": "https://benchmark.clickhouse.com/",
   "metric": "Combined, default view; lower is better, 1.00 = best",
-  "updated": "2026-12-03",
-  "systems": 128,
+  "updated": "2027-01-01",
+  "systems": 138,
   "engines": {
     "Amazon Aurora": {
-      "rank": 121,
-      "score": 662.12,
+      "rank": 131,
+      "score": 750.23,
       "system": "Aurora for PostgreSQL",
       "machine": "Aurora: 16acu",
       "date": "2022-07-01"
     },
     "Amazon Redshift": {
-      "rank": 53,
-      "score": 7.45,
+      "rank": 63,
+      "score": 8.44,
       "system": "Redshift",
       "machine": "serverless",
       "date": "2026-11-16"
     },
     "Apache Doris": {
-      "rank": 67,
-      "score": 11.86,
+      "rank": 80,
+      "score": 14.51,
       "system": "Doris (Iceberg)",
       "machine": "c8g.metal-48xl",
-      "date": "2026-11-08"
+      "date": "2026-12-12"
     },
     "Apache Spark": {
-      "rank": 113,
-      "score": 104.5,
+      "rank": 123,
+      "score": 116.94,
       "system": "Spark (Iceberg)",
       "machine": "c6a.4xlarge",
       "date": "2026-11-08"
     },
     "CedarDB": {
       "rank": 2,
-      "score": 1.82,
+      "score": 1.8,
       "system": "CedarDB",
-      "machine": "c7a.metal-48xl",
-      "date": "2026-11-10"
+      "machine": "c8g.metal-48xl",
+      "date": "2026-12-21"
     },
     "ClickHouse": {
-      "rank": 3,
-      "score": 2.1,
+      "rank": 4,
+      "score": 2.04,
       "system": "ClickHouse (web)",
       "machine": "c8g.metal-48xl",
-      "date": "2026-12-03"
+      "date": "2027-01-01"
     },
     "Databricks": {
-      "rank": 78,
-      "score": 14.99,
+      "rank": 88,
+      "score": 16.98,
       "system": "Databricks",
       "machine": "XL",
       "date": "2025-11-13"
     },
     "DataFusion": {
-      "rank": 24,
-      "score": 4.43,
+      "rank": 33,
+      "score": 4.95,
       "system": "DataFusion (Vortex, partitioned)",
       "machine": "c8g.metal-48xl",
-      "date": "2026-11-15"
+      "date": "2026-12-12"
     },
     "DuckDB": {
-      "rank": 28,
-      "score": 4.63,
+      "rank": 37,
+      "score": 5.21,
       "system": "DuckDB",
       "machine": "c8g.metal-48xl",
-      "date": "2026-11-10"
+      "date": "2026-12-12"
     },
     "Exasol": {
-      "rank": 74,
-      "score": 13.37,
+      "rank": 84,
+      "score": 15.08,
       "system": "Exasol",
       "machine": "c8g.metal-48xl",
-      "date": "2026-11-08"
+      "date": "2026-12-12"
     },
     "Google BigQuery": {
-      "rank": 87,
-      "score": 20.94,
+      "rank": 96,
+      "score": 23.73,
       "system": "Bigquery",
       "machine": "serverless",
       "date": "2025-10-28"
     },
     "LakeSail": {
-      "rank": 43,
-      "score": 6.18,
+      "rank": 49,
+      "score": 6.79,
       "system": "Sail (Parquet)",
       "machine": "c8g.metal-48xl",
-      "date": "2026-10-12"
+      "date": "2026-12-12"
     },
     "Polars": {
-      "rank": 22,
-      "score": 4.35,
+      "rank": 32,
+      "score": 4.87,
       "system": "Polars (Parquet)",
       "machine": "c8g.metal-48xl",
-      "date": "2026-11-11"
+      "date": "2026-12-10"
     },
     "PostgreSQL": {
-      "rank": 118,
-      "score": 290.51,
+      "rank": 128,
+      "score": 325.08,
       "system": "PostgreSQL",
       "machine": "c8g.metal-48xl",
       "date": "2026-09-19"
     },
     "Snowflake": {
-      "rank": 41,
-      "score": 6.09,
+      "rank": 52,
+      "score": 6.9,
       "system": "Snowflake (Interactive)",
       "machine": "2XL",
       "date": "2026-07-27"
     },
     "StarRocks": {
-      "rank": 44,
-      "score": 6.33,
+      "rank": 54,
+      "score": 7.14,
       "system": "StarRocks",
       "machine": "c8g.metal-48xl",
-      "date": "2026-09-07"
+      "date": "2026-12-12"
+    },
+    "Tableau Hyper": {
+      "rank": 3,
+      "score": 1.91,
+      "system": "Salesforce Hyper (web)",
+      "machine": "c8g.metal-48xl",
+      "date": "2026-12-31"
     },
     "Trino": {
-      "rank": 88,
-      "score": 21.94,
+      "rank": 97,
+      "score": 25.22,
       "system": "Trino (Parquet, partitioned)",
       "machine": "c8g.metal-48xl",
-      "date": "2026-11-14"
+      "date": "2026-12-12"
     }
   },
   "hidden": {
@@ -132,7 +139,6 @@
     "MonetDB": "listed as \"enthusiast\", hidden by default",
     "Pandas": "in-memory engine, not scored by the Combined metric",
     "SingleStore": "listed as \"enthusiast\", hidden by default",
-    "SQLite": "listed as \"enthusiast\", hidden by default",
-    "Tableau Hyper": "listed as \"enthusiast\", hidden by default"
+    "SQLite": "listed as \"enthusiast\", hidden by default"
   }
 }
